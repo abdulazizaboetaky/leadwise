@@ -74,7 +74,7 @@
       var code=LW.units&&LW.units[key];
       if(!el||!code||el.getAttribute('data-filled')==='1') return;
       el.setAttribute('data-filled','1');
-      el.style.height='auto'; el.style.minHeight='0'; el.style.display='flex'; el.style.alignItems='center'; el.style.justifyContent='center'; el.style.padding='10px 0';
+      try{el.style.setProperty('height','auto','important');el.style.setProperty('min-height','250px','important');el.style.setProperty('display','flex','important');el.style.setProperty('align-items','center','important');el.style.setProperty('justify-content','center','important');el.style.setProperty('padding','10px 0','important')}catch(e){}
       el.innerHTML='<span class="lwad-lbl">إعلان</span>'+code;
     });
     if(document.querySelector('#root .land')) legal();
