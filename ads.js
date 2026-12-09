@@ -1,0 +1,50 @@
+/* Leadwise — خانات الإعلانات: جزء من التصميم، وبتتحول لإعلانات حقيقية بمجرد إضافة كود الشبكة في LW_ADS.units */
+(function(){
+  if(!document.getElementById('root')) return;
+  var LW = window.LW_ADS = window.LW_ADS || {network:'', units:{}};
+  var CSS = [
+    '.lwad{position:relative;border:1px solid var(--line,#f1e8d61a);border-radius:16px;background:linear-gradient(180deg,#1c1612 0%,#181310 100%);overflow:hidden;margin:0 auto}',
+    '.lwad>.lbl{position:absolute;top:7px;inset-inline-start:12px;font:500 10px/1 "IBM Plex Sans Arabic",sans-serif;letter-spacing:.08em;color:#A39683;opacity:.7;text-transform:uppercase}',
+    '.lwad .in{display:flex;align-items:center;justify-content:center;padding:0}',
+    '.lwad .house{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;padding:26px 20px;text-align:center}',
+    '.lwad .house b{font-family:Alexandria,sans-serif;font-size:15px;color:#F1E8D6;font-weight:600}',
+    '.lwad .house span{color:#A39683;font-size:13px;max-width:34em;line-height:1.7}',
+    '.lwad .house a{flex:none;border:1px solid #e8a31755;color:#E8A317;border-radius:99px;padding:7px 16px;font-size:13px;font-weight:600;text-decoration:none}',
+    '.lwad .house a:hover{background:#e8a31718}',
+    '.lw-wrap{max-width:1180px;margin:0 auto;padding:0 6vw 40px}',
+    '.lw-wrap.app{padding:26px 0 10px}',
+    '.lwlegal{border-top:1px solid var(--line,#f1e8d61a);margin-top:10px;padding:22px 6vw;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;align-items:center;color:#A39683;font-size:12.5px}',
+    '.lwlegal a{color:#A39683;text-decoration:none;border-bottom:1px solid #f1e8d62e;padding-bottom:1px}',
+    '.lwlegal a:hover{color:#F1E8D6}',
+    '.lwlegal .links{display:flex;gap:16px;flex-wrap:wrap}'
+  ].join('');
+  function style(){ if(document.getElementById('lwadcss'))return; var s=document.createElement('style'); s.id='lwadcss'; s.textContent=CSS; document.head.appendChild(s); }
+  function unit(key,label){
+    var code=LW.units&&LW.units[key];
+    var body=code?code:'<div class="house"><b>مساحة إعلانية</b><span>'+label+'</span><a href="mailto:abdulazezmmm89@gmail.com?subject=%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D8%B9%D9%84%D9%89%20Leadwise">أعلن هنا</a></div>';
+    return '<div class="lwad" data-lwad="'+key+'"><span class="lbl">إعلان</span><div class="in">'+body+'</div></div>';
+  }
+  function has(key){ return !!document.querySelector('[data-lwad="'+key+'"]'); }
+  function put(key,label,where,pos){
+    if(has(key)||!where) return;
+    var w=document.createElement('div'); w.className='lw-wrap'+(where.closest('.main')?' app':'');
+    w.innerHTML=unit(key,label);
+    where.insertAdjacentHTML(pos,w.outerHTML);
+  }
+  function legal(){
+    if(document.querySelector('.lwlegal')) return;
+    var land=document.querySelector('#root .land'); if(!land) return;
+    land.insertAdjacentHTML('afterend','<div class="lwlegal"><span>© 2026 Leadwise — أداة عربية للعملاء والمواقع</span><span class="links"><a href="/privacy.html">سياسة الخصوصية</a><a href="/terms.html">الشروط والأحكام</a><a href="mailto:abdulazezmmm89@gmail.com">تواصل معنا</a></span></div>');
+  }
+  function scan(){
+    style();
+    var steps=document.querySelector('#root .land .steps');
+    if(steps){ put('landing_top','تظهر تحت الشاشة الأولى لكل زائر للموقع.',steps,'afterend'); legal(); }
+    var main=document.querySelector('#root .main');
+    if(main){ put('app','تظهر لكل مستخدم داخل لوحة Leadwise.',main,'beforeend'); }
+  }
+  var queued=false;
+  function kick(){ if(queued)return; queued=true; requestAnimationFrame(function(){ queued=false; try{scan()}catch(e){} }); }
+  new MutationObserver(kick).observe(document.getElementById('root'),{childList:true,subtree:true});
+  if(document.readyState!=='loading') kick(); else document.addEventListener('DOMContentLoaded',kick);
+})();
