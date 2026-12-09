@@ -5,7 +5,7 @@
   var deferred = null;
 
   if ('serviceWorker' in navigator) {
-    addEventListener('load', function(){ navigator.serviceWorker.register('/sw.js').catch(function(){}); });
+    try { navigator.serviceWorker.register('/sw.js').catch(function(){}); } catch(e){}
   }
 
   function token(){
@@ -83,9 +83,11 @@
     var b = btn(); b.style.display = 'inline-flex';
   });
 
-  addEventListener('load', function(){
+  /* منستناش حدث load — صفحات فيها سكربتات إعلانات بتتعلّق وload مبيخلصش */
+  function boot(){
     if (matchMedia('(display-mode: standalone)').matches) { reward(); return; }
-    /* الزرار يظهر دايماً — مش كل المتصفحات بتطلق beforeinstallprompt */
-    setTimeout(function(){ var b = btn(); b.style.display = 'inline-flex'; }, 1500);
-  });
+    setTimeout(function(){ var b = btn(); if (b) b.style.display = 'inline-flex'; }, 800);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
 })();
