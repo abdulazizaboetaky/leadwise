@@ -561,8 +561,26 @@ function siteEdit(l){return `<div class="card" style="margin-bottom:14px"><h3 st
  <div class="row" style="align-items:flex-end"><div style="flex:1;min-width:140px"><label>النشاط</label><select id="e2">${Object.entries(CAT).map(([k,v])=>`<option value="${k}"${l.category===k?" selected":""}>${v[0]}</option>`).join("")}</select></div><div style="flex:1;min-width:140px"><label>ساعات العمل</label><input id="e4" value="${E(l.hours||"")}"></div></div>
  <label>الخدمات (افصل بينها بـ |)</label><input id="e3" value="${E((l.services||[]).join(" | "))}">
  <label>العنوان</label><input id="e5" value="${E(l.address||"")}">
- <label>رابط صورة للموقع (اختياري)</label><input id="e6" dir="ltr" value="${E(l.photo||"")}" placeholder="https://...">
+ <label>صورة الموقع</label><input id="e6" dir="ltr" value="${E(l.photo||"")}" placeholder="https://...">
+ <div class="row" style="margin-top:8px;align-items:center"><label class="btn" style="cursor:pointer;margin:0">ارفع صورة من جهازك<input type="file" accept="image/*" hidden onchange="upPhoto(this,'${l.id}')"></label><span id="upst" style="color:var(--mu);font-size:12.5px"></span></div>
  <button class="btn p" onclick="saveLead('${l.id}')">حفظ التعديلات</button></div>`}
+
+async function upPhoto(inp,id){
+  const f=inp.files&&inp.files[0],st=document.getElementById('upst');
+  if(!f)return;
+  if(!/^image\//.test(f.type)){st.textContent='الملف مش صورة';return}
+  if(f.size>5*1024*1024){st.textContent='الصورة أكبر من 5 ميجا — صغّرها الأول';return}
+  st.textContent='بترفع…';
+  let n=1;
+  try{const{data:ls}=await SB.storage.from('site-images').list(id,{limit:100});n=(ls?ls.length:0)+1}catch(e){}
+  const ext=((f.name.split('.').pop()||'jpg').toLowerCase().replace('jpeg','jpg').replace(/[^a-z0-9]/g,''))||'jpg';
+  const path=id+'/'+n+'.'+ext;
+  const{error}=await SB.storage.from('site-images').upload(path,f,{upsert:true,contentType:f.type});
+  if(error){st.textContent='فشل الرفع: '+error.message;return}
+  const{data}=SB.storage.from('site-images').getPublicUrl(path);
+  const el=document.getElementById('e6');if(el)el.value=data.publicUrl;
+  st.textContent='اترفعت ✓ ('+n+'.'+ext+') — اضغط حفظ التعديلات';
+}
 async function saveLead(id){const u={name:$("#e1").value.trim(),category:$("#e2").value,services:$("#e3").value.split("|").map(s=>s.trim()).filter(Boolean),hours:$("#e4").value.trim(),address:$("#e5").value.trim(),photo:$("#e6").value.trim()};
  if(!u.name)return alert("الاسم مطلوب");
  const{error}=await SB.from("leads").update(u).eq("id",id);if(error)return alert(error.message);
