@@ -1,5 +1,6 @@
 /* Leadwise — خانات الإعلانات: جزء من التصميم، وبتتحول لإعلانات حقيقية بمجرد إضافة كود الشبكة في LW_ADS.units */
 (function(){
+  function hideLbl(){ if(document.getElementById('lwadlbl'))return; var st=document.createElement('style'); st.id='lwadlbl'; st.textContent='.adslot[data-filled="1"]::before,.adslot[data-filled="1"]::after{content:none!important;display:none!important}'; document.head.appendChild(st); }
   var ADSTERRA={page:'adframe.html',w:300,h:250};
   function adsterraFrame(){
     return '<iframe title="إعلان" width="'+ADSTERRA.w+'" height="'+ADSTERRA.h+'" style="border:0;max-width:100%;display:block" scrolling="no" loading="lazy" src="'+ADSTERRA.page+'"></iframe>';
@@ -21,7 +22,7 @@
         el.setAttribute('data-filled','1');
         el.style.border='0'; el.style.background='transparent';
         try{el.style.setProperty('height','auto','important');el.style.setProperty('min-height','250px','important');el.style.setProperty('display','flex','important');el.style.setProperty('align-items','center','important');el.style.setProperty('justify-content','center','important');el.style.setProperty('padding','10px 0','important')}catch(e){}
-        el.innerHTML=code;
+        hideLbl(); el.innerHTML=code;
       });
     }
     if(document.readyState!=='loading') fill(); else document.addEventListener('DOMContentLoaded',fill);
@@ -77,7 +78,7 @@
       if(!el||!code||el.getAttribute('data-filled')==='1') return;
       el.setAttribute('data-filled','1');
       try{el.style.setProperty('height','auto','important');el.style.setProperty('min-height','250px','important');el.style.setProperty('display','flex','important');el.style.setProperty('align-items','center','important');el.style.setProperty('justify-content','center','important');el.style.setProperty('padding','10px 0','important')}catch(e){}
-      el.innerHTML='<span class="lwad-lbl">إعلان</span>'+code;
+      hideLbl(); el.innerHTML='<span class="lwad-lbl">إعلان</span>'+code;
     });
     if(document.querySelector('#root .land')) legal();
   }
