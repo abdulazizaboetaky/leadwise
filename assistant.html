@@ -118,7 +118,7 @@ footer a{color:var(--mu);text-decoration:underline;text-underline-offset:3px}
     </form>
   </section>
 
-  <section class="card exec" id="execCard">
+  <section class="card exec" id="exec" data-exec>
     <div class="chead">
       <div class="who"><span class="dot alt"></span> نفّذ شغلك من هنا</div>
       <div class="quota" id="execState">برّيف قصير → مخرَج جاهز</div>
@@ -255,6 +255,7 @@ footer a{color:var(--mu);text-decoration:underline;text-underline-offset:3px}
   });
   chips.addEventListener('click',function(e){ if(e.target.classList.contains('chip')) ask(e.target.textContent.trim()); });
 
+  if(location.hash==='#exec'){ setTimeout(function(){ var el=document.getElementById('exec'); if(el){ el.scrollIntoView({behavior:'smooth',block:'start'}); var bz=document.getElementById('biz'); if(bz) bz.focus(); } },400); }
   add('أهلاً! أنا مساعد Leadwise. اسألني عن الخدمات، أو إزاي بنجيب عملاء لأي خدمة، أو الباقات، أو إزاي تبدأ.','ai');
 })();
 </script>
