@@ -9,7 +9,6 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#14100D">
 <link rel="apple-touch-icon" href="icon-192.png">
-<script src="reward.js?v=3"></script>
 <script src="client-reward.js"></script>
 <script src="pwa.js?v=3" defer></script>
 <script>/* themes for art.js (window.SITE_TH) — label/hero/sub mirror CAT; art.js needs this before it loads */
@@ -352,33 +351,17 @@ const dn=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]).padStart(2,"٠
 function hasTok(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^sb-.*-auth-token/.test(k))return true}}catch(e){}return false}
 /* ---------- التوكنز (client-reward.js) ---------- */
 const arN=n=>String(n);
-const LW_AD_READY=typeof window.LW_AD_REWARDED==="function";
 async function lwTokClient(){
  if(!window.LWTokens)return null;
  const {data}=await SB.auth.getSession(),s=data&&data.session;if(!s)return null;
  return window.LWTokens.init({supabaseUrl:"https://pyzkyadxhutrodvotczz.supabase.co",anonKey:"sb_publishable_IQ1GPJQixAarCoDhjskVvw_bt3k_N0-",accessToken:s.access_token,userId:s.user.id});
 }
 async function lwTokRefresh(){
- const el=document.getElementById("tokbal"),btn=document.getElementById("tokbtn"),nt=document.getElementById("toknote");
+ const el=document.getElementById("tokbal");
  if(!el)return;
- if(LW_AD_READY){if(btn){btn.disabled=false;btn.style.opacity="";btn.style.cursor="";btn.classList.add("p")}if(nt)nt.textContent="كل إعلان = ١ توكن، والحد ٢٠ توكن في اليوم"}
- else if(btn){btn.classList.remove("p");btn.style.opacity=".55"}
  try{const c=await lwTokClient();if(!c){el.textContent="—";return}
   const r=await c.balance();el.textContent=(r&&r.ok)?arN(r.balance):"—";
  }catch(e){el.textContent="—"}
-}
-async function lwTokEarn(btn){
- if(!LW_AD_READY||!btn||btn.disabled)return;
- const t=btn.textContent;btn.disabled=true;btn.textContent="جاري فتح الإعلان…";
- try{
-  const c=await lwTokClient();
-  if(!c){alert("سجّل الدخول الأول عشان تجمع توكنز.");return}
-  const r=await c.watchRewarded(window.LW_AD_REWARDED);
-  if(r&&r.ok){await lwTokRefresh();alert("تم! اتضاف توكن لرصيدك.")}
-  else if(r&&r.error==="daily_cap")alert("وصلت للحد اليومي ("+arN(r.cap||20)+" توكن). جرّب تاني بكرة.");
-  else if(r&&r.error==="too_fast")alert("استنى شوية بين كل إعلان والتاني.");
-  else alert("الإعلان ماتكملش، فمفيش توكن اتضاف.");
- }finally{btn.disabled=!LW_AD_READY;btn.textContent=t;btn.style.opacity=LW_AD_READY?"":".45";btn.style.cursor=LW_AD_READY?"":"not-allowed"}
 }
 async function route(){if(!ME&&hasTok()){const{data}=await SB.auth.getSession();if(data.session){ME=data.session.user;await loadLeads()}}const r=SESS();if(location.hash==="#login"&&!r)return authView("login");if(location.hash==="#signup"&&!r)return authView("signup");if(!r)return landing();app();setTimeout(lwTokRefresh,60)}
 addEventListener("hashchange",route);
@@ -667,9 +650,8 @@ function home(d){const n=d.leads.length,pub=d.leads.filter(l=>l.published).lengt
   <div>
    <div style="font:600 11px Alexandria,sans-serif;letter-spacing:.1em;color:var(--iy)">التوكنز</div>
    <div style="margin-top:4px">رصيدك: <b id="tokbal" style="font:600 24px Alexandria,sans-serif;color:var(--cu2);vertical-align:-2px">—</b> توكن</div>
-   <div id="toknote" style="color:var(--mu);font-size:13px;margin-top:2px">الإعلانات هتفتح قريبًا</div>
+   <div id="toknote" style="color:var(--mu);font-size:13px;margin-top:2px">بتزيد لما تثبّت الموقع على شاشتك، وتتصرف على خدمات الموقع.</div>
   </div>
-  <button class="btn p" id="tokbtn" onclick="lwTokEarn(this)" disabled style="opacity:.45;cursor:not-allowed">اتفرّج على إعلان واكسب توكن</button>
  </div>
  ${rows?`<div class="names">${rows}</div>`:""}
  </section>`}

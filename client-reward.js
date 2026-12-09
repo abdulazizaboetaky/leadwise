@@ -1,6 +1,5 @@
 // Leadwise — مسار التوكنز من المتصفح، بدون Edge Functions.
 // الاستخدام: window.LWTokens.init({supabaseUrl, anonKey, accessToken})
-// ثم: await window.LWTokens.watchRewarded(() => playAdAndResolveTrue())
 (function () {
   var cfg = null;
 
@@ -31,15 +30,6 @@
 
     spend: function (service) { return rpc('token_call', { p_user: cfg.userId, p_action: 'spend', p_service: service }); },
 
-    // يفتح إعلان مكافأة: نطلب claim من السيرفر الأول، والإعلان ما بيتفتحش غير لو الطلب اتموّل
-    watchRewarded: async function (openAd) {
-      var issued = await rpc('token_claim_issue', {});
-      if (!issued || !issued.ok) return issued || { ok: false, error: 'issue_failed' };
-      var done = false;
-      try { done = await openAd(); } catch (e) { done = false; }
-      if (!done) return { ok: false, error: 'ad_not_finished' };
-      return rpc('token_claim_complete', { p_claim: issued.claim });
-    },
   };
 
   window.LWTokens = api;
