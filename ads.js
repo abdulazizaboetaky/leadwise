@@ -16,7 +16,7 @@
     ['landing_lead','landing_side','landing_end','app','article_lead','article_side','article_end'].forEach(function(k){LW0.units[k]=(k==='article_end')?FAC:F});
   }
   if(!document.getElementById('root')){
-    var MAP={'ad-lead':'article_lead','ad-end':'article_end','ad-side':'article_side','lead':'article_lead','end':'article_end','side':'article_side'};
+    var MAP={'ad-lead':'landing_lead','ad-end':'landing_end','ad-side':'landing_side','lead':'article_lead','end':'article_end','side':'article_side'};
     function fill(){
       document.querySelectorAll('.adslot').forEach(function(el){
         var k=null;
