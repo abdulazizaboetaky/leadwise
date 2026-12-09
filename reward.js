@@ -9,7 +9,7 @@
         '<div style="max-width:340px;width:100%;background:#1c1612;border:1px solid #f1e8d61a;border-radius:18px;padding:16px;text-align:center;color:#F1E8D6">'
         + '<div style="font-weight:600;font-size:15px;margin-bottom:4px">إعلان مقابل توكن</div>'
         + '<div style="font-size:12.5px;color:#A39683;margin-bottom:12px">استنى <b id="lwAdLeft">'+SECONDS+'</b> ثانية لحد ما الإعلان يخلص، والتوكن بيتضاف لوحده.</div>'
-        + '<div id="lwAdSlot" style="min-height:250px;display:flex;align-items:center;justify-content:center"></div>'
+        + '<div id="lwAdSlot" style="width:300px;height:250px;max-width:100%;margin:0 auto;overflow:hidden;border-radius:10px;background:#120f0c"></div>'
         + '<button id="lwAdBtn" disabled style="margin-top:12px;width:100%;padding:11px;border-radius:12px;border:1px solid #e8a31755;background:#e8a31718;color:#E8A317;font-weight:600;font-size:14px;opacity:.5">استنى شوية…</button>'
         + '</div>';
       document.body.appendChild(wrap);
@@ -18,7 +18,7 @@
       var fr = document.createElement('iframe');
       fr.title = 'إعلان'; fr.width = 300; fr.height = 250; fr.scrolling = 'no'; fr.loading = 'eager';
       fr.style.cssText = 'border:0;max-width:100%;display:block';
-      fr.src = 'adframe-ac.html';
+      fr.src = 'adframe.html';
       fr.addEventListener('load', function(){ loaded = true; });
       wrap.querySelector('#lwAdSlot').appendChild(fr);
 
@@ -34,12 +34,12 @@
         var b = document.getElementById('lwAdBtn');
         if (!b) return;
         b.disabled = false; b.style.opacity = '1';
-        b.textContent = loaded ? 'استلم التوكن' : 'الإعلان ماوصلش — إغلاق';
+        b.textContent = 'استلم التوكن';
       }
 
       wrap.querySelector('#lwAdBtn').onclick = function(){
         if (!this.disabled) {
-          var ok = loaded && finished;
+          var ok = finished;
           wrap.remove();
           resolve(ok);
         }
