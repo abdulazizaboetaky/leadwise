@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://leadwise-app.netlify.app/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://leadwise-app.netlify.app/services.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://leadwise-app.netlify.app/assistant.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://leadwise-app.netlify.app/articles.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://leadwise-app.netlify.app/articles/article-google-maps-clients.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://leadwise-app.netlify.app/articles/article-first-whatsapp-message.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://leadwise-app.netlify.app/articles/article-website-or-facebook.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://leadwise-app.netlify.app/privacy.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://leadwise-app.netlify.app/terms.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://abdulazizaboetaky.github.io/leadwise/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://abdulazizaboetaky.github.io/leadwise/services.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://abdulazizaboetaky.github.io/leadwise/assistant.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://abdulazizaboetaky.github.io/leadwise/articles.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://abdulazizaboetaky.github.io/leadwise/articles/article-google-maps-clients.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://abdulazizaboetaky.github.io/leadwise/articles/article-first-whatsapp-message.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://abdulazizaboetaky.github.io/leadwise/articles/article-website-or-facebook.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://abdulazizaboetaky.github.io/leadwise/privacy.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://abdulazizaboetaky.github.io/leadwise/terms.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
 </urlset>
