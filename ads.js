@@ -1,11 +1,8 @@
 /* Leadwise — خانات الإعلانات: جزء من التصميم، وبتتحول لإعلانات حقيقية بمجرد إضافة كود الشبكة في LW_ADS.units */
 (function(){
-  var ADSTERRA={key:'8402cca4b5db60bf8b3cdb33164d52b4',src:'https://bauval.org/22/8402cca4b5db60bf8b3cdb33164d52b4',w:300,h:250};
+  var ADSTERRA={page:'adframe.html',w:300,h:250};
   function adsterraFrame(){
-    var html='<!doctype html><meta charset="utf-8"><style>html,body{margin:0;padding:0;background:transparent;display:flex;align-items:center;justify-content:center;overflow:hidden}</style>'
-      +'<script>atOptions={key:"'+ADSTERRA.key+'",format:"iframe",height:'+ADSTERRA.h+',width:'+ADSTERRA.w+',params:{}};<\/script>'
-      +'<script data-cfasync="false" src="'+ADSTERRA.src+'"><\/script>';
-    return '<iframe title="إعلان" width="'+ADSTERRA.w+'" height="'+ADSTERRA.h+'" style="border:0;max-width:100%;display:block" scrolling="no" loading="lazy" srcdoc="'+html.replace(/"/g,'&quot;')+'"></iframe>';
+    return '<iframe title="إعلان" width="'+ADSTERRA.w+'" height="'+ADSTERRA.h+'" style="border:0;max-width:100%;display:block" scrolling="no" loading="lazy" src="'+ADSTERRA.page+'"></iframe>';
   }
   var LW0 = window.LW_ADS = window.LW_ADS || {network:'', units:{}};
   if(!LW0.network && !Object.keys(LW0.units||{}).length){
