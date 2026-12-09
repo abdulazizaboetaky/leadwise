@@ -5,7 +5,10 @@
   var CSS = [
     '.lwad{position:relative;border:1px solid var(--line,#f1e8d61a);border-radius:16px;background:linear-gradient(180deg,#1c1612 0%,#181310 100%);overflow:hidden;margin:0 auto}',
     '.lwad>.lbl{position:absolute;top:7px;inset-inline-start:12px;font:500 10px/1 "IBM Plex Sans Arabic",sans-serif;letter-spacing:.08em;color:#A39683;opacity:.7;text-transform:uppercase}',
-    '.lwad .in{display:flex;align-items:center;justify-content:center;padding:0}',
+    '.lwad .in{display:flex;align-items:center;justify-content:center;padding:0;width:100%;height:100%}',
+    '.lwad[data-sz="970x90"]{width:100%;max-width:970px;min-height:90px}',
+    '.lwad[data-sz="300x600"]{width:300px;height:600px}',
+    '@media (max-width:760px){.lwad[data-sz="970x90"]{max-width:320px;min-height:100px}.lwad[data-sz="300x600"]{width:100%;max-width:320px;height:100px}}',
     '.lwad .house{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;padding:26px 20px;text-align:center}',
     '.lwad .house b{font-family:Alexandria,sans-serif;font-size:15px;color:#F1E8D6;font-weight:600}',
     '.lwad .house span{color:#A39683;font-size:13px;max-width:34em;line-height:1.7}',
@@ -19,16 +22,16 @@
     '.lwlegal .links{display:flex;gap:16px;flex-wrap:wrap}'
   ].join('');
   function style(){ if(document.getElementById('lwadcss'))return; var s=document.createElement('style'); s.id='lwadcss'; s.textContent=CSS; document.head.appendChild(s); }
-  function unit(key,label){
+  function unit(key,label,sz){
     var code=LW.units&&LW.units[key];
     var body=code?code:'<div class="house"><b>مساحة إعلانية</b><span>'+label+'</span><a href="mailto:abdulazezmmm89@gmail.com?subject=%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D8%B9%D9%84%D9%89%20Leadwise">أعلن هنا</a></div>';
-    return '<div class="lwad" data-lwad="'+key+'"><span class="lbl">إعلان</span><div class="in">'+body+'</div></div>';
+    return '<div class="lwad" data-lwad="'+key+'" data-sz="'+(sz||'970x90')+'"><span class="lbl">إعلان</span><div class="in">'+body+'</div></div>';
   }
   function has(key){ return !!document.querySelector('[data-lwad="'+key+'"]'); }
-  function put(key,label,where,pos){
+  function put(key,label,where,pos,sz){
     if(has(key)||!where) return;
     var w=document.createElement('div'); w.className='lw-wrap'+(where.closest('.main')?' app':'');
-    w.innerHTML=unit(key,label);
+    w.innerHTML=unit(key,label,sz);
     where.insertAdjacentHTML(pos,w.outerHTML);
   }
   function legal(){
@@ -39,9 +42,9 @@
   function scan(){
     style();
     var steps=document.querySelector('#root .land .steps');
-    if(steps){ put('landing_top','تظهر تحت الشاشة الأولى لكل زائر للموقع.',steps,'afterend'); legal(); }
+    if(steps){ put('landing_top','تظهر تحت الشاشة الأولى لكل زائر للموقع.',steps,'afterend','970x90'); legal(); }
     var main=document.querySelector('#root .main');
-    if(main){ put('app','تظهر لكل مستخدم داخل لوحة Leadwise.',main,'beforeend'); }
+    if(main){ put('app','تظهر لكل مستخدم داخل لوحة Leadwise.',main,'beforeend','300x600'); }
   }
   var queued=false;
   function kick(){ if(queued)return; queued=true; requestAnimationFrame(function(){ queued=false; try{scan()}catch(e){} }); }
