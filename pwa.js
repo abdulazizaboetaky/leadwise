@@ -40,6 +40,25 @@
     } catch(e){}
   }
 
+
+  function help(){
+    var isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+    var isFF = /Firefox/.test(navigator.userAgent);
+    var txt = isIOS
+      ? 'من سفاري: زرار المشاركة تحت ← «إضافة إلى الشاشة الرئيسية» ← إضافة.'
+      : (isFF ? 'من قائمة المتصفح اختار «تثبيت» أو «إضافة إلى الشاشة الرئيسية».'
+              : 'من قائمة المتصفح فوق يمين اختار «تثبيت التطبيق» أو «تثبيت Leadwise».');
+    var d = document.createElement('div');
+    d.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#0a0806e6;display:flex;align-items:center;justify-content:center;padding:18px';
+    d.innerHTML = '<div style="max-width:330px;background:#1c1612;border:1px solid #f1e8d61a;border-radius:16px;padding:18px;color:#F1E8D6;text-align:center">'
+      + '<div style="font:600 15px Alexandria,sans-serif;margin-bottom:8px">تثبيت Leadwise على شاشتك</div>'
+      + '<div style="font:400 13px/1.7 Alexandria,sans-serif;color:#C9BDA8">' + txt + '</div>'
+      + '<div style="font:400 12px/1.6 Alexandria,sans-serif;color:#A39683;margin-top:8px">وبعد أول تثبيت بتاخد 5 توكنز مرة واحدة.</div>'
+      + '<button style="margin-top:14px;width:100%;padding:10px;border-radius:11px;border:1px solid #e8a31755;background:#e8a31718;color:#E8A317;font:600 13px Alexandria,sans-serif">تمام</button></div>';
+    d.querySelector('button').onclick = function(){ d.remove(); };
+    document.body.appendChild(d);
+  }
+
   addEventListener('appinstalled', function(){ reward(); });
 
   function btn(){
@@ -51,8 +70,8 @@
     b.style.cssText = 'position:fixed;inset-inline-start:14px;bottom:14px;z-index:9998;display:none;align-items:center;gap:8px;padding:10px 14px;border-radius:99px;border:1px solid #e8a31755;background:#1c1612;color:#E8A317;font:600 13px/1 inherit;cursor:pointer;box-shadow:0 8px 24px #0008';
     b.innerHTML = '<span style="font-size:15px">↓</span> ثبّت Leadwise وخد <b style="font-size:15px;color:#F1E8D6">5</b> توكنز';
     b.onclick = async function(){
-      if (deferred) { deferred.prompt(); var r = await deferred.userChoice; deferred = null; b.style.display='none'; if (r && r.outcome === 'accepted') reward(); }
-      else alert('من قائمة المتصفح اختار «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».');
+      if (deferred) { deferred.prompt(); var r = await deferred.userChoice; deferred = null; b.style.display='none'; if (r && r.outcome === 'accepted') reward(); return; }
+      help();
     };
     document.body.appendChild(b);
     return b;
@@ -66,10 +85,7 @@
 
   addEventListener('load', function(){
     if (matchMedia('(display-mode: standalone)').matches) { reward(); return; }
-    setTimeout(function(){
-      if (!deferred && /iPhone|iPad|iPod/.test(navigator.userAgent) && !localStorage.getItem('lw_pwa_rewarded')) {
-        var b = btn(); b.style.display = 'inline-flex';
-      }
-    }, 2500);
+    /* الزرار يظهر دايماً — مش كل المتصفحات بتطلق beforeinstallprompt */
+    setTimeout(function(){ var b = btn(); b.style.display = 'inline-flex'; }, 1500);
   });
 })();
