@@ -1,5 +1,5 @@
 /* Leadwise — Service Worker: تثبيت الموقع على الشاشة + عمل بدون نت للصفحات الثابتة */
-var CACHE = 'leadwise-v1';
+var CACHE = 'leadwise-v2';
 var SHELL = ['/', '/app', '/assistant', '/services', '/articles', '/site.js', '/ads.js', '/maps.js', '/assistant.js', '/manifest.webmanifest'];
 
 self.addEventListener('install', function(e){
@@ -22,10 +22,9 @@ self.addEventListener('fetch', function(e){
     e.respondWith(fetch(req).catch(function(){ return caches.match(req).then(function(r){ return r || caches.match('/app'); }); }));
     return;
   }
-  e.respondWith(caches.match(req).then(function(hit){
-    return hit || fetch(req).then(function(res){
-      if (res && res.status === 200) { var copy = res.clone(); caches.open(CACHE).then(function(c){ c.put(req, copy); }); }
-      return res;
-    }).catch(function(){ return hit; });
-  }));
+  /* شبكة أولاً — عشان أي تعديل يوصل فوراً، والكاش بديل لما النت يقطع */
+  e.respondWith(fetch(req).then(function(res){
+    if (res && res.status === 200) { var copy = res.clone(); caches.open(CACHE).then(function(c){ c.put(req, copy); }); }
+    return res;
+  }).catch(function(){ return caches.match(req); }));
 });
