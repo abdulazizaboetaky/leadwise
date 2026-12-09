@@ -34,7 +34,7 @@
       var j = await r.json();
       if (j && j.ok) {
         localStorage.setItem('lw_pwa_rewarded','1');
-        alert(j.duplicate ? 'التطبيق متثبت عندك خلاص.' : 'تم تثبيت Leadwise على شاشتك، واتضافت ٥ توكنز لرصيدك.');
+        alert(j.duplicate ? 'التطبيق متثبت عندك خلاص.' : 'تم تثبيت Leadwise على شاشتك، واتضافت 5 توكنز لرصيدك.');
         if (window.lwTokRefresh) window.lwTokRefresh();
       }
     } catch(e){}
@@ -49,7 +49,7 @@
     b.id = 'lwpwa';
     b.type = 'button';
     b.style.cssText = 'position:fixed;inset-inline-start:14px;bottom:14px;z-index:9998;display:none;align-items:center;gap:8px;padding:10px 14px;border-radius:99px;border:1px solid #e8a31755;background:#1c1612;color:#E8A317;font:600 13px/1 inherit;cursor:pointer;box-shadow:0 8px 24px #0008';
-    b.innerHTML = '<span style="font-size:15px">↓</span> ثبّت Leadwise وخد ٥ توكنز';
+    b.innerHTML = '<span style="font-size:15px">↓</span> ثبّت Leadwise وخد <b style="font-size:15px;color:#F1E8D6">5</b> توكنز';
     b.onclick = async function(){
       if (deferred) { deferred.prompt(); var r = await deferred.userChoice; deferred = null; b.style.display='none'; if (r && r.outcome === 'accepted') reward(); }
       else alert('من قائمة المتصفح اختار «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».');
