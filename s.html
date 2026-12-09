@@ -1,0 +1,15 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>الموقع</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="site.js"></script></head><body>
+<script>
+const SB=supabase.createClient("https://pyzkyadxhutrodvotczz.supabase.co","sb_publishable_IQ1GPJQixAarCoDhjskVvw_bt3k_N0-");
+const id=new URLSearchParams(location.search).get("id");
+(async()=>{
+ if(!id){document.body.innerHTML='<p style="font:18px system-ui;padding:40px;text-align:center">الموقع غير موجود.</p>';return}
+ const r=await SB.rpc("get_site",{lid:id});
+ if(r.error||!r.data){document.body.innerHTML='<p style="font:18px system-ui;padding:40px;text-align:center">لم نجد هذا الموقع.</p>';return}
+ const l=r.data;
+ l.services=Array.isArray(l.services)?l.services:(l.services?String(l.services).split("|").filter(Boolean):[]);
+ document.open();document.write(window.siteHTML(l));document.close();
+})();
+</script></body></html>
