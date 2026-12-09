@@ -6,6 +6,7 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Alexandria:wght@600;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="site.js"></script>
+<script src="client-reward.js"></script>
 <script>/* themes for art.js (window.SITE_TH) — label/hero/sub mirror CAT; art.js needs this before it loads */
 window.SITE_TH={
  clinic:{bg:"#0B0D10",ink:"#EDEBE7",mu:"#8C8C8C",ac:"#9FB4A6",label:"عيادة",hero:"رعايتك الصحية في مكان واحد",sub:"احجز موعدك بسهولة وتواصل معنا مباشرة.",sec:"خدماتنا",foot:"احجز موعدك عبر واتساب"},
@@ -344,6 +345,35 @@ const FOLLOW=[2,5,10];let view="dash",sel=null;
 const phone=p=>{p=String(p).replace(/\D/g,"");if(p.startsWith("00"))p=p.slice(2);if(p.startsWith("0"))p="20"+p.slice(1);return p};
 const dn=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]).padStart(2,"٠");
 function hasTok(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^sb-.*-auth-token/.test(k))return true}}catch(e){}return false}
+/* ---------- التوكنز (client-reward.js) ---------- */
+const arN=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const LW_AD_READY=typeof window.LW_AD_REWARDED==="function";
+async function lwTokClient(){
+ if(!window.LWTokens)return null;
+ const {data}=await SB.auth.getSession(),s=data&&data.session;if(!s)return null;
+ return window.LWTokens.init({supabaseUrl:"https://pyzkyadxhutrodvotczz.supabase.co",anonKey:"sb_publishable_IQ1GPJQixAarCoDhjskVvw_bt3k_N0-",accessToken:s.access_token,userId:s.user.id});
+}
+async function lwTokRefresh(){
+ const el=document.getElementById("tokbal"),btn=document.getElementById("tokbtn"),nt=document.getElementById("toknote");
+ if(!el)return;
+ if(LW_AD_READY){if(btn){btn.disabled=false;btn.style.opacity="";btn.style.cursor=""}if(nt)nt.textContent="كل إعلان = ١ توكن، والحد ٢٠ توكن في اليوم"}
+ try{const c=await lwTokClient();if(!c){el.textContent="—";return}
+  const r=await c.balance();el.textContent=(r&&r.ok)?arN(r.balance):"—";
+ }catch(e){el.textContent="—"}
+}
+async function lwTokEarn(btn){
+ if(!LW_AD_READY||!btn||btn.disabled)return;
+ const t=btn.textContent;btn.disabled=true;btn.textContent="جاري فتح الإعلان…";
+ try{
+  const c=await lwTokClient();
+  if(!c){alert("سجّل الدخول الأول عشان تجمع توكنز.");return}
+  const r=await c.watchRewarded(window.LW_AD_REWARDED);
+  if(r&&r.ok){await lwTokRefresh();alert("تم! اتضاف توكن لرصيدك.")}
+  else if(r&&r.error==="daily_cap")alert("وصلت للحد اليومي ("+arN(r.cap||20)+" توكن). جرّب تاني بكرة.");
+  else if(r&&r.error==="too_fast")alert("استنى شوية بين كل إعلان والتاني.");
+  else alert("الإعلان ماتكملش، فمفيش توكن اتضاف.");
+ }finally{btn.disabled=!LW_AD_READY;btn.textContent=t;btn.style.opacity=LW_AD_READY?"":".45";btn.style.cursor=LW_AD_READY?"":"not-allowed"}
+}
 async function route(){if(!ME&&hasTok()){const{data}=await SB.auth.getSession();if(data.session){ME=data.session.user;await loadLeads()}}const r=SESS();if(location.hash==="#login"&&!r)return authView("login");if(location.hash==="#signup"&&!r)return authView("signup");if(!r)return landing();app()}
 addEventListener("hashchange",route);
 function landing(){$("#root").innerHTML=`<div class="land"><div class="tour"><div style="--d:0.0s" class="tl ta"><div class="s"></div><div class="r"><b></b><i></i></div><div class="r"><b></b><i></i></div><div class="r"><b></b><i></i></div></div><div style="--d:0.7s" class="tl td"><div class="b"><u></u><u></u><u></u></div><div class="h e"></div><div class="k e e2"><i></i><i></i><i></i></div><div class="bt e e3"></div></div><div style="--d:1.4s" class="tl tc"><div class="line"></div><div class="n">٢</div><div class="n">٥</div><div class="n">١٠</div><p>متابعة</p></div><div style="--d:2.1s" class="tl tb"><div class="m m1"><i></i><i style="width:60%"></i></div><div class="m m2"><i></i></div><span class="ck">✓✓</span></div><div style="--d:2.8s" class="tl ta"><div class="s"></div><div class="r"><b></b><i></i></div><div class="r"><b></b><i></i></div><div class="r"><b></b><i></i></div></div><div style="--d:3.5s" class="tl td"><div class="b"><u></u><u></u><u></u></div><div class="h e"></div><div class="k e e2"><i></i><i></i><i></i></div><div class="bt e e3"></div></div><div style="--d:4.2s" class="tl td"><div class="b"><u></u><u></u><u></u></div><div class="h e"></div><div class="k e e2"><i></i><i></i><i></i></div><div class="bt e e3"></div></div><div style="--d:4.9s" class="tl tc"><div class="line"></div><div class="n">٢</div><div class="n">٥</div><div class="n">١٠</div><p>متابعة</p></div><div style="--d:0.1s" class="tl tb"><div class="m m1"><i></i><i style="width:60%"></i></div><div class="m m2"><i></i></div><span class="ck">✓✓</span></div><div style="--d:0.8s" class="tl ta"><div class="s"></div><div class="r"><b></b><i></i></div><div class="r"><b></b><i></i></div><div class="r"><b></b><i></i></div></div><div style="--d:1.5s" class="tl td"><div class="b"><u></u><u></u><u></u></div><div class="h e"></div><div class="k e e2"><i></i><i></i><i></i></div><div class="bt e e3"></div></div><div style="--d:2.2s" class="tl tc"><div class="line"></div><div class="n">٢</div><div class="n">٥</div><div class="n">١٠</div><p>متابعة</p></div><div style="--d:2.9s" class="tl tc"><div class="line"></div><div class="n">٢</div><div class="n">٥</div><div class="n">١٠</div><p>متابعة</p></div><div style="--d:3.6s" class="tl tb"><div class="m m1"><i></i><i style="width:60%"></i></div><div class="m m2"><i></i></div><span class="ck">✓✓</span></div><div style="--d:4.3s" class="tl ta"><div class="s"></div><div class="r"><b></b><i></i></div><div class="r"><b></b><i></i></div><div class="r"><b></b><i></i></div></div><div style="--d:5.0s" class="tl td"><div class="b"><u></u><u></u><u></u></div><div class="h e"></div><div class="k e e2"><i></i><i></i><i></i></div><div class="bt e e3"></div></div><div style="--d:0.2s" class="tl tc"><div class="line"></div><div class="n">٢</div><div class="n">٥</div><div class="n">١٠</div><p>متابعة</p></div><div style="--d:0.9s" class="tl tb"><div class="m m1"><i></i><i style="width:60%"></i></div><div class="m m2"><i></i></div><span class="ck">✓✓</span></div><div style="--d:1.6s" class="tl tb"><div class="m m1"><i></i><i style="width:60%"></i></div><div class="m m2"><i></i></div><span class="ck">✓✓</span></div><div style="--d:2.3s" class="tl ta"><div class="s"></div><div class="r"><b></b><i></i></div><div class="r"><b></b><i></i></div><div class="r"><b></b><i></i></div></div><div style="--d:3.0s" class="tl td"><div class="b"><u></u><u></u><u></u></div><div class="h e"></div><div class="k e e2"><i></i><i></i><i></i></div><div class="bt e e3"></div></div><div style="--d:3.7s" class="tl tc"><div class="line"></div><div class="n">٢</div><div class="n">٥</div><div class="n">١٠</div><p>متابعة</p></div><div style="--d:4.4s" class="tl tb"><div class="m m1"><i></i><i style="width:60%"></i></div><div class="m m2"><i></i></div><span class="ck">✓✓</span></div><div style="--d:5.1s" class="tl ta"><div class="s"></div><div class="r"><b></b><i></i></div><div class="r"><b></b><i></i></div><div class="r"><b></b><i></i></div></div><div style="--d:0.3s" class="tl ta"><div class="s"></div><div class="r"><b></b><i></i></div><div class="r"><b></b><i></i></div><div class="r"><b></b><i></i></div></div><div style="--d:1.0s" class="tl td"><div class="b"><u></u><u></u><u></u></div><div class="h e"></div><div class="k e e2"><i></i><i></i><i></i></div><div class="bt e e3"></div></div><div style="--d:1.7s" class="tl tc"><div class="line"></div><div class="n">٢</div><div class="n">٥</div><div class="n">١٠</div><p>متابعة</p></div><div style="--d:2.4s" class="tl tb"><div class="m m1"><i></i><i style="width:60%"></i></div><div class="m m2"><i></i></div><span class="ck">✓✓</span></div><div style="--d:3.1s" class="tl ta"><div class="s"></div><div class="r"><b></b><i></i></div><div class="r"><b></b><i></i></div><div class="r"><b></b><i></i></div></div><div style="--d:3.8s" class="tl td"><div class="b"><u></u><u></u><u></u></div><div class="h e"></div><div class="k e e2"><i></i><i></i><i></i></div><div class="bt e e3"></div></div></div><div class="top"><div class="logo"><svg class="lg " viewBox="0 0 100 100"><path d="M48 48V4A44 44 0 0 0 4 48Z"/><path d="M52 48V4A44 44 0 0 1 96 48Z"/><path d="M52 52V96A44 44 0 0 0 96 52Z"/><path d="M48 52V96A44 44 0 0 1 4 52Z"/></svg><b>Leadwise</b></div><div class="row"><a class="btn" href="#login">دخول</a><a class="btn p" href="#signup">إنشاء حساب مجاني</a></div></div>
@@ -398,6 +428,7 @@ function app(){const d=DB(),u=USERS()[SESS()];
  const V={dash:home,home:home,web:web,clip:clip,design:design,ads:ads,content:content,sites,find,leads,follow,settings,plans,queue,harvest,channels};
  let body;try{body=(V[view]||home)(d)}catch(e){console.error("[view]",view,e);body=viewErr()}
  $("#root").innerHTML=`<div class="app"><aside class="side"><div class="logo" style="margin:4px 10px 22px"><svg class="lg " viewBox="0 0 100 100"><path d="M48 48V4A44 44 0 0 0 4 48Z"/><path d="M52 48V4A44 44 0 0 1 96 48Z"/><path d="M52 52V96A44 44 0 0 0 96 52Z"/><path d="M48 52V96A44 44 0 0 1 4 52Z"/></svg><b>Leadwise</b></div>${SIDE.map(([k,t])=>k==="more"?`<a onclick="more()">${t}</a>`:`<a class="${view===k?"on":""}" onclick="nav('${k}')">${t}</a>`).join("")}<div style="flex:1"></div><a onclick="logout()">خروج (${E(u.name)})</a></aside><main class="main">${body}</main>${bnav()}
+ lwTokRefresh();
  <div id="msheet" class="msheet" hidden onclick="if(event.target===this)closeMore()"><div class="msheet-in"><div class="row" style="justify-content:space-between;margin-bottom:12px"><h3 style="margin:0">كل الأدوات</h3><button class="btn" onclick="closeMore()">إغلاق</button></div><div class="mgrid"><a onclick="nav('sites')">المواقع</a><a onclick="nav('content')">المحتوى</a><a onclick="nav('leads')">العملاء</a><a onclick="nav('find')">اعثر على عملاء</a><a onclick="nav('queue')">طابور الإرسال</a><a onclick="nav('follow')">المتابعات</a><a onclick="nav('channels')">قنوات الإرسال</a><a onclick="nav('harvest')">حالة الجمع</a><a onclick="nav('plans')">الباقات</a><a onclick="nav('settings')">حسابي</a><a onclick="logout()">خروج</a></div></div></div></div>`}
 const due=d=>d.leads.filter(l=>l.status==="contacted").map(l=>{const ev=l.log.filter(x=>x.s==="contacted"||x.ev==="sent"),n=ev.length;if(!n)return null;const when=new Date(ev[n-1].t);when.setDate(when.getDate()+FOLLOW[Math.min(n,FOLLOW.length)-1]);return n<=FOLLOW.length&&when<=new Date()?{l,n,when}:null}).filter(Boolean);
 function dash(d){const n=d.leads.length,pub=d.leads.filter(l=>l.published).length;
@@ -609,6 +640,14 @@ function home(d){const n=d.leads.length,pub=d.leads.filter(l=>l.published).lengt
  <div class="stat"><b>${pub}</b><span>مواقع منشورة</span></div>
  <p class="lead">${n===0?"لسه مفيش عملاء. أضف أول عميل وابدأ.":n===1?"عندك عميل واحد في الحساب.":n===2?"عندك عميلين في الحساب.":`عندك ${n} عملاء في الحساب.`}</p>
  <div class="row"><button class="btn p" onclick="nav('leads')">إضافة عميل</button></div>
+ <div class="card" id="tokcard" style="margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">
+  <div>
+   <div style="font:600 11px Alexandria,sans-serif;letter-spacing:.1em;color:var(--iy)">التوكنز</div>
+   <div style="margin-top:4px">رصيدك: <b id="tokbal" style="font:600 24px Alexandria,sans-serif;color:var(--cu2);vertical-align:-2px">—</b> توكن</div>
+   <div id="toknote" style="color:var(--mu);font-size:13px;margin-top:2px">الإعلانات هتفتح قريبًا</div>
+  </div>
+  <button class="btn p" id="tokbtn" onclick="lwTokEarn(this)" disabled style="opacity:.45;cursor:not-allowed">اتفرّج على إعلان واكسب توكن</button>
+ </div>
  ${rows?`<div class="names">${rows}</div>`:""}
  </section>`}
 function engine(d){const city=(d.leads[0]&&d.leads[0].city)||"طنطا";
