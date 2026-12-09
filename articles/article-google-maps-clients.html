@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إزاي تلاقي عملاء لنشاطك على خرائط جوجل | ليدوايز</title>
+<meta name="description" content="خطوات عملية للبحث عن أنشطة في مدينة معينة، وتجميع الاسم والرقم، وتجهيز قائمة عملاء تبدأ منها.">
+<link rel="canonical" href="https://leadwise-app.netlify.app/articles/article-google-maps-clients.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ليدوايز">
+<meta property="og:title" content="إزاي تلاقي عملاء لنشاطك على خرائط جوجل">
+<meta property="og:description" content="خطوات عملية للبحث عن أنشطة في مدينة معينة، وتجميع الاسم والرقم، وتجهيز قائمة عملاء تبدأ منها.">
+<meta property="og:url" content="https://leadwise-app.netlify.app/articles/article-google-maps-clients.html">
+<meta property="og:locale" content="ar_EG">
+<meta name="theme-color" content="#0B0D10">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B0D10;--ink2:#0F1114;--copper:#D08A45;--copper-soft:#E7B98C;--white:rgba(255,255,255,.94);
+--muted:rgba(255,255,255,.56);--line:rgba(255,255,255,.12);--gut:40px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--white);font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;font-weight:300;line-height:1.85;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(62% 46% at 68% 18%,rgba(208,138,69,.13),rgba(11,13,16,0) 70%)}
+a{color:inherit;text-decoration:none}
+.wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 24px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px var(--gut);border-bottom:1px solid rgba(255,255,255,.07);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px;font-family:Alexandria,sans-serif;font-weight:700;font-size:17px}
+.brand i{width:9px;height:9px;border-radius:50%;background:var(--copper);display:inline-block}
+.nav nav{display:flex;gap:18px;font-size:14px;color:var(--muted);flex-wrap:wrap}
+.nav nav a:hover{color:var(--white)}
+header.top{padding:56px 0 8px}
+.kicker{color:var(--copper);font-size:13px;letter-spacing:.06em;margin-bottom:14px}
+h1{font-family:Alexandria,sans-serif;font-weight:600;font-size:clamp(27px,4.2vw,40px);line-height:1.32;padding-inline-end:12px}
+.meta{color:var(--muted);font-size:13px;margin-top:16px;display:flex;gap:14px;flex-wrap:wrap}
+article{padding:28px 0 60px}
+article h2{font-family:Alexandria,sans-serif;font-weight:600;font-size:21px;margin:34px 0 10px;color:var(--white)}
+article h3{font-family:Alexandria,sans-serif;font-weight:600;font-size:17px;margin:24px 0 8px}
+article p{color:rgba(255,255,255,.82);margin:12px 0}
+article ul,article ol{margin:12px 0 12px 0;padding-inline-start:22px;color:rgba(255,255,255,.82)}
+article li{margin:7px 0}
+article strong{color:#fff;font-weight:500}
+blockquote{border-inline-start:2px solid var(--copper);padding:6px 16px;margin:20px 0;color:var(--copper-soft);background:rgba(208,138,69,.06);border-radius:0 12px 12px 0}
+.adslot{display:flex;align-items:center;justify-content:center;position:relative;margin:34px auto;border:1px dashed rgba(255,255,255,.18);
+border-radius:16px;color:rgba(255,255,255,.34);font-size:12.5px;background:rgba(255,255,255,.02)}
+.adslot .lbl{position:absolute;top:7px;inset-inline-start:12px;font-size:10px;letter-spacing:.08em;opacity:.6}
+.adslot.lead{width:100%;max-width:970px;min-height:90px}
+.adslot.end{width:100%;max-width:970px;min-height:90px}
+@media(max-width:760px){.adslot.lead,.adslot.end{max-width:320px;min-height:100px}}
+footer{border-top:1px solid rgba(255,255,255,.07);padding:26px var(--gut);display:flex;gap:16px;flex-wrap:wrap;
+justify-content:space-between;color:var(--muted);font-size:12.5px}
+footer .links{display:flex;gap:16px;flex-wrap:wrap}
+.cards{display:grid;gap:18px;padding:10px 0 60px}
+.card{display:block;border:1px solid var(--line);border-radius:20px;padding:24px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));transition:.2s}
+.card:hover{border-color:rgba(208,138,69,.5);transform:translateY(-2px)}
+.card h3{font-family:Alexandria,sans-serif;font-size:19px;font-weight:600;margin-bottom:8px}
+.card p{color:var(--muted);font-size:14px}
+.card .more{color:var(--copper);font-size:13px;margin-top:12px;display:inline-block}
+.cta{margin:40px 0 10px;border:1px solid rgba(208,138,69,.35);border-radius:20px;padding:22px;background:rgba(208,138,69,.06)}
+.cta b{font-family:Alexandria,sans-serif;font-size:17px}
+.cta p{color:var(--muted);font-size:14px;margin:6px 0 14px}
+.cta a{display:inline-block;background:var(--copper);color:#14100B;border-radius:99px;padding:10px 22px;font-weight:600;font-size:14px}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"إزاي تلاقي عملاء لنشاطك على خرائط جوجل","description":"خطوات عملية للبحث عن أنشطة في مدينة معينة، وتجميع الاسم والرقم، وتجهيز قائمة عملاء تبدأ منها.","inLanguage":"ar","datePublished":"2026-12-09","dateModified":"2026-12-09","author":{"@type":"Organization","name":"ليدوايز"},"publisher":{"@type":"Organization","name":"ليدوايز"},"mainEntityOfPage":"https://leadwise-app.netlify.app/article-google-maps-clients.html"}</script>
+</head>
+<body>
+<div class="nav"><a class="brand" href=".././"><i></i> ليدوايز</a>
+<nav><a href=".././">الرئيسية</a><a href="../articles.html">المقالات</a><a href="../services.html">الخدمات</a><a href="../assistant.html">المساعد</a><a href="../app.html#login">دخول</a></nav></div>
+<header class="top"><div class="wrap">
+<div class="kicker">مقالات ليدوايز</div>
+<h1>إزاي تلاقي عملاء لنشاطك على خرائط جوجل</h1>
+<div class="meta"><span>خطوات عملية للبحث عن أنشطة في مدينة معينة، وتجميع الاسم والرقم، وتجهيز قائمة عملاء تبدأ منها.</span></div>
+</div></header>
+<article><div class="wrap">
+<div class="adslot lead" aria-label="مساحة إعلانية"><span class="lbl">إعلان</span>مساحة إعلانية</div>
+
+<p>أغلب أصحاب الأنشطة الصغيرة موجودين على خرائط جوجل، بس بياناتهم مش مرتبة: اسم مكتوب بشكل مختلف، رقم على صورة، عنوان ناقص. الفكرة إنك تحوّل الخريطة من «حاجة تشوفها» لـ«قائمة تشتغل عليها».</p>
+<h2>١) ابدأ بمدينة واحدة ونشاط واحد</h2>
+<p>لو بحثت عن «كل الأنشطة في مصر» هتتوه. اختر مدينة واحدة ونشاط واحد، مثلًا مطاعم في طنطا أو صالونات في المنصورة. النتيجة بتبقى محدودة، فتقدر تخلصها فعلًا.</p>
+<ul><li>اكتب في بحث الخريطة: النشاط + المدينة.</li><li>كبّر الخريطة على المنطقة اللي تهمك، ولف على الأحياء واحدة واحدة.</li><li>سجّل كل نشاط بترتيب ظهوره، مش باللي يعجبك.</li></ul>
+<h2>٢) اجمع أربع بيانات بس في الأول</h2>
+<p>مش محتاج تعرف كل حاجة عن النشاط قبل ما تكلّمه. أربع بيانات كفاية عشان تبدأ:</p>
+<ol><li>اسم النشاط زي ما هو مكتوب.</li><li>رقم الموبايل أو الواتساب.</li><li>المدينة والحي.</li><li>نوع النشاط.</li></ol>
+<p>أي حاجة زيادة (ساعات العمل، التقييمات، صور المكان) بتفيدك بعدين في رسالة أدق، بس متخليهاش تعطّلك.</p>
+<blockquote>القاعدة: قائمة فيها ٢٠ نشاط كاملين أحسن من قائمة فيها ٢٠٠ نشاط ناقصين.</blockquote>
+<h2>٣) راجع البيانات قبل ما تبعت</h2>
+<p>الأرقام على الخريطة بتغلط: رقم مطعم قديم، رقم بياع جملة، أو رقم شخص مش صاحب المكان. راجع سريعًا:</p>
+<ul><li>الرقم مصري ومكوّن صح؟</li><li>الاسم مطابق للافتة أو للصفحة؟</li><li>النشاط لسه شغال (فيه صور حديثة أو تقييمات جديدة)؟</li></ul>
+<p>دقيقة مراجعة لكل نشاط توفّر عليك رسالة تتبعت لحد غلط، وممكن تكسبك سمعة إنك بتبعت عشوائي.</p>
+<h2>٤) نظّم القائمة قبل أول رسالة</h2>
+<p>خلّي عندك عمود للحالة: «لسه ما بعتش»، «اتبعت»، «متابعة ٢ يوم»، «متابعة ٥ أيام»، «متابعة ١٠ أيام»، «مش مهتم». من غير العمود ده، هتنسى مين رد ومين لسه.</p>
+<h2>٥) ابدأ بجولة واحدة كل يوم</h2>
+<p>بدل ما تعمل جولة كبيرة مرة في الشهر، اعمل جولة صغيرة كل يوم: ١٠ أنشطة، راجعهم، ابعت لعشرة. الاستمرار أهم من الحجم، لأن الردود بتيجي على دفعات مش مرة واحدة.</p>
+<h2>الخلاصة</h2>
+<p>الخريطة أداة بحث، مش قائمة جاهزة. اللي يفرق هو التنظيم: مدينة واحدة، نشاط واحد، أربع بيانات، ومراجعة قبل الإرسال. لو عملت ده بانتظام، هتبقى عندك قائمة عملاء حقيقية تشتغل عليها بدل ما تبدأ من الصفر كل مرة.</p>
+
+<div class="adslot end" aria-label="مساحة إعلانية"><span class="lbl">إعلان</span>مساحة إعلانية</div>
+<div class="cta"><b>عايز تجرب ليدوايز؟</b><p>ابحث عن عملاء في مدينتك، جهّز رسالتك، وتابعهم، وأنشئ لكل عميل موقعه.</p><a href="../app.html#signup">ابدأ الآن</a></div>
+</div></article>
+<footer><span>© 2026 Leadwise — أداة عربية للعملاء والمواقع</span>
+<span class="links"><a href="../privacy.html">سياسة الخصوصية</a><a href="../terms.html">الشروط والأحكام</a><a href="../articles.html">المقالات</a><a href="mailto:abdulazezmmm89@gmail.com">تواصل معنا</a></span></footer>
+<script src="../ads.js" defer></script>
+</body></html>
