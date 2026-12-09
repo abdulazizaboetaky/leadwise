@@ -19,7 +19,9 @@
         var code=k&&LW0.units&&LW0.units[k];
         if(!code||el.getAttribute('data-filled')==='1') return;
         el.setAttribute('data-filled','1');
-        el.style.border='0'; el.style.background='transparent'; el.innerHTML=code;
+        el.style.border='0'; el.style.background='transparent';
+        try{el.style.setProperty('height','auto','important');el.style.setProperty('min-height','250px','important');el.style.setProperty('display','flex','important');el.style.setProperty('align-items','center','important');el.style.setProperty('justify-content','center','important');el.style.setProperty('padding','10px 0','important')}catch(e){}
+        el.innerHTML=code;
       });
     }
     if(document.readyState!=='loading') fill(); else document.addEventListener('DOMContentLoaded',fill);
