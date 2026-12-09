@@ -1,0 +1,419 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta http-equiv="Cache-Control" content="no-cache"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leadwise | من العميل إلى الموقع في دقائق</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Alexandria:wght@600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="site.js"></script>
+<script src="art.js"></script>
+<style>
+:root{--bg:#15100D;--p1:#1C1612;--p2:#241C17;--line:#f1e8d61a;--tx:#F1E8D6;--mu:#A39683;--iy:#E8A317;--md:#C2455A;--vg:#4FB09B;--bn:#F1E8D6;--r:18px}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--tx);font:15px/1.8 'IBM Plex Sans Arabic',sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.logo b{font-family:Alexandria,sans-serif;letter-spacing:-.01em}a{color:inherit;text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:transparent;color:var(--tx);padding:10px 20px;border-radius:99px;cursor:pointer;font:inherit;font-weight:500;transition:.18s}
+.btn:hover{background:#f1e8d610;border-color:#f1e8d633}.btn.p{background:var(--iy);color:#1a1209;border-color:var(--iy);font-weight:600}.btn.p:hover{background:#f2b53c;box-shadow:0 8px 30px #e8a31744}
+.btn[disabled]{opacity:.5;cursor:default}
+.logo{display:flex;align-items:center;gap:12px}.logo b{font-size:21px;font-weight:800}
+.lg{width:34px;height:34px;overflow:visible;flex:none}.lg path{animation:sp 5.2s cubic-bezier(.65,0,.35,1) infinite}
+.lg path:nth-child(1){fill:var(--iy);--x:-9px;--y:-9px}.lg path:nth-child(2){fill:var(--md);--x:9px;--y:-9px;animation-delay:.08s}.lg path:nth-child(3){fill:var(--vg);--x:9px;--y:9px;animation-delay:.16s}.lg path:nth-child(4){fill:var(--bn);--x:-9px;--y:9px;animation-delay:.24s}
+.lg.xl{width:min(300px,60vw);height:auto}.lg.xl path:nth-child(1){--x:-22px;--y:-22px}.lg.xl path:nth-child(2){--x:22px;--y:-22px}.lg.xl path:nth-child(3){--x:22px;--y:22px}.lg.xl path:nth-child(4){--x:-22px;--y:22px}
+@keyframes sp{0%,22%{transform:translate(0,0) rotate(0)}44%,58%{transform:translate(var(--x),var(--y)) rotate(var(--rot,0deg))}80%,100%{transform:translate(0,0) rotate(0)}}
+.top{display:flex;justify-content:space-between;align-items:center;padding:20px 6vw}
+.hero{text-align:center;padding:9vh 6vw 7vh}.hero .lg{margin:0 auto 34px}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:5px 16px;color:var(--mu);font-size:13px}
+.hero h1{font-size:clamp(34px,6vw,76px);margin:22px auto;max-width:14em;line-height:1.35;font-weight:800;padding:.1em 0}
+.hero h1 em{font-style:normal;color:var(--iy)}
+.hero p{color:var(--mu);max-width:34em;margin:0 auto 34px;font-size:18px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:0 6vw 12vh;max-width:1180px;margin:auto}
+.card{background:var(--p1);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.steps .card{position:relative;overflow:hidden}.steps .card:before{content:"";position:absolute;inset-inline:0;top:0;height:3px;background:var(--c)}
+.steps .card b{font-family:Alexandria;color:var(--c);font-size:13px}.steps h3{margin:6px 0 4px;font-size:19px}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}@media(max-width:560px){.steps{grid-template-columns:1fr}}
+.auth{max-width:420px;margin:9vh auto;padding:0 20px}.auth .card{padding:34px}
+input,select,textarea{width:100%;background:var(--p2);border:1px solid var(--line);color:var(--tx);border-radius:12px;padding:11px 14px;font:inherit;margin:6px 0 14px}
+input:focus,select:focus,textarea:focus{outline:2px solid #e8a31777;border-color:transparent}label{color:var(--mu);font-size:13px}
+.err{color:#f08a9a;font-size:13px;min-height:20px}
+.app{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+.side{border-inline-end:1px solid var(--line);padding:22px 14px;background:var(--p1);position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:3px}
+.side a{padding:10px 14px;border-radius:99px;color:var(--mu);cursor:pointer;display:flex;gap:10px;align-items:center}.side a.on{background:#e8a3172a;color:var(--iy);font-weight:600}.side a:hover:not(.on){background:#f1e8d60d;color:var(--tx)}
+.main{padding:30px 4vw;min-width:0;max-width:1200px}.main h2{font-size:28px;font-weight:800}.sub{color:var(--mu);margin-bottom:26px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}.kpis .card b{font-size:34px;font-family:Alexandria;display:block;line-height:1.3}
+.kpis .card:nth-child(1) b{color:var(--iy)}.kpis .card:nth-child(2) b{color:var(--vg)}.kpis .card:nth-child(3) b{color:var(--md)}.kpis .card:nth-child(4) b{color:var(--bn)}
+table{width:100%;border-collapse:collapse}th,td{text-align:right;padding:12px 14px;border-bottom:1px solid var(--line)}th{color:var(--mu);font-weight:500;font-size:13px}tr:last-child td{border:0}
+tr.l:hover{background:#f1e8d608;cursor:pointer}
+.tag{padding:2px 12px;border-radius:99px;font-size:12px;border:1px solid currentColor}
+.t-new{color:var(--mu)}.t-built{color:var(--vg)}.t-contacted{color:var(--iy)}.t-replied,.t-interested{color:#7fd6c2}.t-won{color:#a7e08c}.t-lost{color:var(--md)}
+.grid2{display:grid;grid-template-columns:1fr 1.3fr;gap:16px}
+iframe{width:100%;height:560px;border:1px solid var(--line);border-radius:14px;background:#fff}
+pre{white-space:pre-wrap;background:var(--p2);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chk{width:auto;margin:0 0 0 8px}
+@media(max-width:900px){.app{grid-template-columns:1fr}.side{position:static;height:auto;flex-direction:row;overflow:auto}.kpis{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+@media(max-width:900px){.side .logo{display:none}.side{position:fixed;bottom:0;left:0;right:0;top:auto;z-index:50;padding:8px 10px;border-inline-end:0;border-top:1px solid var(--line);gap:4px;scrollbar-width:none}.side a{white-space:nowrap;padding:9px 14px;font-size:13px;flex:none}.side div[style*="flex:1"]{display:none}.main{padding:20px 16px 90px}.main h2{font-size:22px}.card{overflow-x:auto}table{min-width:520px}iframe{height:420px}.row>*{max-width:100%}.auth{margin:5vh auto}}
+@media(max-width:560px){.kpis{gap:10px}.kpis .card b{font-size:26px}.top{padding:14px 4vw;gap:8px}.top .btn{padding:9px 14px;font-size:13px}.top .logo b{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.lg path{animation:none}}
+.land{position:relative;min-height:100vh;overflow:hidden}.land>*:not(.tour){position:relative;z-index:2}
+.tour{position:absolute;inset:-10% -3%;z-index:0;display:grid;grid-template-columns:repeat(6,1fr);gap:14px;opacity:.95;transform:rotate(-4deg);animation:drift 40s linear infinite;pointer-events:none}
+.tour:after{content:"";position:fixed;inset:0;background:radial-gradient(ellipse 42% 42% at 50% 42%,#15100Dee 22%,#15100D55 55%,transparent 100%)}
+@keyframes drift{from{transform:rotate(-4deg) translateY(0)}to{transform:rotate(-4deg) translateY(-90px)}}
+.tl{height:128px;background:var(--p1);border:1px solid var(--line);border-radius:14px;padding:12px;position:relative;overflow:hidden;--d:0s;--c:var(--iy)}
+.tl i{display:block;border-radius:6px;background:#f1e8d61c;height:9px;margin-bottom:9px}
+/* A find */
+.ta .s{height:20px;border-radius:99px;background:#f1e8d612;border:1px solid var(--c);width:0;animation:ta1 6s var(--d) infinite}
+.ta .r{display:flex;gap:8px;align-items:center;opacity:0;animation:ta2 6s var(--d) infinite;margin-top:10px}.ta .r:nth-of-type(2){animation-delay:calc(var(--d) + .35s)}.ta .r:nth-of-type(3){animation-delay:calc(var(--d) + .7s)}
+.ta .r b{width:14px;height:14px;border-radius:50%;background:var(--c);flex:none}.ta .r i{margin:0;flex:1}
+@keyframes ta1{0%{width:0}25%,85%{width:75%}95%,100%{width:0}}@keyframes ta2{0%,20%{opacity:0;transform:translateY(8px)}35%,85%{opacity:1;transform:none}95%,100%{opacity:0}}
+/* B message */
+.tb{--c:var(--md)}.tb .m{border-radius:12px;padding:8px 12px;margin-bottom:9px;width:70%;opacity:0;transform:scale(.6);transform-origin:right}
+.tb .m1{background:var(--c);animation:tb1 6s var(--d) infinite}.tb .m2{background:#f1e8d62a;margin-inline-start:auto;transform-origin:left;animation:tb2 6s var(--d) infinite}
+.tb .m i{background:#ffffff66;margin:0 0 5px;height:7px}.tb .ck{position:absolute;bottom:10px;inset-inline-start:14px;color:var(--c);font:700 15px sans-serif;opacity:0;animation:tb3 6s var(--d) infinite}
+@keyframes tb1{0%,8%{opacity:0;transform:scale(.6)}18%,88%{opacity:1;transform:none}96%,100%{opacity:0}}@keyframes tb2{0%,40%{opacity:0;transform:scale(.6)}50%,88%{opacity:1;transform:none}96%,100%{opacity:0}}@keyframes tb3{0%,68%{opacity:0}75%,88%{opacity:1}96%,100%{opacity:0}}
+/* C follow */
+.tc{--c:var(--vg)}.tc .line{position:absolute;top:56px;inset-inline:30px;height:3px;background:#f1e8d61c;border-radius:3px}.tc .line:after{content:"";position:absolute;inset:0;background:var(--c);transform-origin:right;transform:scaleX(0);animation:tc1 6s var(--d) infinite}
+.tc .n{position:absolute;top:42px;width:30px;height:30px;border-radius:50%;background:var(--p1);border:2px solid #f1e8d62a;display:grid;place-items:center;font:700 12px Alexandria;animation:tc2 6s var(--d) infinite}
+.tc .n:nth-child(2){inset-inline-end:22px}.tc .n:nth-child(3){inset-inline-end:calc(50% - 15px);animation-delay:calc(var(--d) + 1.4s)}.tc .n:nth-child(4){inset-inline-start:22px;animation-delay:calc(var(--d) + 2.8s)}
+.tc p{position:absolute;bottom:10px;inset-inline:12px;font-size:11px;color:var(--mu);margin:0;text-align:center}
+@keyframes tc1{0%,5%{transform:scaleX(0)}70%,88%{transform:scaleX(1)}96%,100%{transform:scaleX(0)}}@keyframes tc2{0%,8%{border-color:#f1e8d62a;color:var(--tx)}16%,88%{border-color:var(--c);color:var(--c);background:#4fb09b22}96%,100%{border-color:#f1e8d62a;color:var(--tx);background:var(--p1)}}
+/* D site */
+.td{--c:var(--bn)}.td .b{height:8px;display:flex;gap:4px;margin-bottom:8px}.td .b u{width:8px;height:8px;border-radius:50%;background:#f1e8d633}
+.td .e{opacity:0;transform:translateY(6px);animation:td1 6s var(--d) infinite}.td .h{height:18px;width:65%;background:var(--c);border-radius:5px;margin-bottom:10px}.td .e2{animation-delay:calc(var(--d) + .5s)}.td .e3{animation-delay:calc(var(--d) + 1s)}
+.td .k{display:flex;gap:8px}.td .k i{flex:1;height:32px;margin:0}.td .bt{width:42px;height:14px;border-radius:99px;background:var(--iy);margin-top:10px}
+@keyframes td1{0%,6%{opacity:0;transform:translateY(6px)}20%,88%{opacity:1;transform:none}96%,100%{opacity:0}}
+@media(max-width:700px){.tour{grid-template-columns:repeat(3,1fr)}}
+@media(prefers-reduced-motion:reduce){.tour,.tl *{animation:none!important}.tl .e,.tl .r,.tl .m{opacity:1!important;transform:none!important}}
+/* ---------- sections + bottom nav ---------- */
+.sect{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.sc{position:relative;background:var(--p1);border:1px solid var(--line);border-radius:var(--r);padding:20px 20px 44px;cursor:pointer;transition:.18s;display:flex;flex-direction:column;gap:10px;min-height:172px}
+.sc:hover{border-color:#f1e8d633;transform:translateY(-2px)}
+.ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:#f1e8d610;color:var(--c)}
+.ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sc h3{font-size:18px;font-weight:700}.sc p{color:var(--mu);font-size:13px;line-height:1.75}
+.sc .n{font-size:12.5px;color:var(--c);font-weight:600}
+.sc .go{position:absolute;inset-inline-start:18px;bottom:14px;color:var(--mu);font-size:13px}
+.bnav{display:none}
+.msheet{position:fixed;inset:0;z-index:80;background:#0a0705cc;display:grid;align-items:end}.msheet[hidden]{display:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;margin:-4px 0 12px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-block;border:1px solid var(--line);border-radius:99px;padding:5px 13px;font-size:12.5px;color:var(--mu);cursor:pointer;background:var(--p2)}
+.chip:hover{color:var(--iy);border-color:#e8a31755}
+.frow{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.frow:last-of-type{border-bottom:0}
+.frow input{margin:3px 0 0}
+.fmeta{color:var(--mu);font-size:12.5px}
+.msheet-in{background:var(--p1);border:1px solid var(--line);border-radius:22px 22px 0 0;padding:18px 18px calc(20px + env(safe-area-inset-bottom));max-height:76vh;overflow:auto}
+.msheet-in h3{margin-bottom:12px;font-size:17px}
+.mgrid{display:block}
+.mgrid a{display:block;background:none;border:0;border-radius:0;border-bottom:1px solid var(--line);padding:13px 2px;text-align:right;font-weight:500;font-size:15px}.mgrid a:last-child{border-bottom:0}
+@media(max-width:900px){
+ .app{grid-template-columns:1fr}.side{display:none}
+ .main{padding:20px 5vw 96px;max-width:none}
+ .sect{grid-template-columns:1fr 1fr;gap:10px}
+ .tiles{grid-template-columns:1fr}
+ .sc{padding:14px 14px 40px;min-height:150px}.sc h3{font-size:15px}.sc p{font-size:12px}.sc .ic{width:34px;height:34px;border-radius:11px}.sc .ic svg{width:18px;height:18px}
+ .bnav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:70;background:#1C1612f5;backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+ .bnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;color:var(--mu);font-size:10.5px;border-radius:12px;cursor:pointer}
+ .bnav a.on{color:var(--iy)}
+ .bnav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+ .kpis{grid-template-columns:1fr 1fr}
+ #lwa-b{width:46px!important;height:46px!important;left:12px!important;bottom:84px!important;font-size:20px!important}
+}
+@media(min-width:901px){.msheet{align-items:center}.msheet-in{max-width:440px;margin:0 auto;border-radius:22px;padding:24px;max-height:84vh;padding-bottom:26px}}
+.home{max-width:600px;margin:0 auto;padding-top:8vh;text-align:center}
+.eyebrow{font-size:11px;letter-spacing:.14em;color:var(--mu)}
+.stat{display:flex;flex-direction:column;align-items:center;gap:2px;margin:14px 0 16px}
+.stat b{font-family:var(--font);font-weight:600;font-size:clamp(88px,12vw,150px);line-height:.8;letter-spacing:-.04em;color:var(--tx)}
+.stat span{font-size:clamp(15px,1.6vw,19px);color:var(--mu)}
+.home .lead{color:var(--mu);font-size:15px;margin-bottom:24px}
+.home .row{justify-content:center}
+.names{margin-top:64px;border-top:1px solid var(--line);text-align:right}
+.nrow{display:flex;justify-content:space-between;align-items:baseline;padding:16px 2px;border-bottom:1px solid var(--line);cursor:pointer}
+.nrow:hover b{color:var(--iy)}
+.nrow b{font-weight:500;transition:color .2s}
+.nrow span{font-size:12px;color:var(--mu)}
+@media(min-width:901px){.app{grid-template-columns:180px 1fr}.side{width:180px}}
+@media(max-width:900px){.home{padding-top:22px;max-width:none}.names{margin-top:44px}}
+</style></head><body><div class="glow"></div><div id="root"></div>
+<script>
+const $=s=>document.querySelector(s),E=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const SB=supabase.createClient("https://pyzkyadxhutrodvotczz.supabase.co","sb_publishable_IQ1GPJQixAarCoDhjskVvw_bt3k_N0-");
+let ME=null,CACHE=[];const DB=()=>({leads:CACHE}),SESS=()=>ME&&ME.email,USERS=()=>({[ME&&ME.email]:{name:(ME&&ME.user_metadata&&ME.user_metadata.name)||(ME&&ME.email)}});
+const toL=r=>({...r,services:r.services||[],log:r.log||[]});
+let PROFILE=null,CH={},OB=[];async function loadCh(){const a=await SB.from("channels").select("channel,status,detail,qr,pair_code,updated_at");CH={};(a.data||[]).forEach(x=>CH[x.channel]=x);const b=await SB.from("outbox").select("id,lead_id,channel,handle,status,sent_text,body,error,created_at,sent_at").order("created_at",{ascending:false}).limit(40);OB=b.data||[]}
+async function loadLeads(){const pr=await SB.rpc("ensure_profile");PROFILE=pr.data;const{data,error}=await SB.from("leads").select("*").order("created_at",{ascending:false});CACHE=error?[]:data.map(toL);await loadCh()}
+const ST={new:"جديد",built:"موقع جاهز",contacted:"تم التواصل",replied:"رد",interested:"مهتم",won:"تم البيع",lost:"خسارة"};
+const CAT={clinic:["عيادة","رعايتك الصحية في مكان واحد","احجز موعدك بسهولة وتواصل معنا مباشرة."],repair:["صيانة","صيانة تُنجز من أول زيارة","اطلب الفني الآن وتواصل معنا مباشرة."],showroom:["معرض","اختيارك يبدأ من هنا","تعرّف على ما نقدمه وتواصل معنا مباشرة."],restaurant:["مطعم","وجبتك جاهزة عندما تريد","اطلب الآن أو احجز طاولتك عبر واتساب."],service:["خدمة","خدمة تستحق ثقتك","اطلب خدمتك الآن وتواصل معنا مباشرة."]};
+const FOLLOW=[2,5,10];let view="dash",sel=null;
+const phone=p=>{p=String(p).replace(/\D/g,"");if(p.startsWith("00"))p=p.slice(2);if(p.startsWith("0"))p="20"+p.slice(1);return p};
+const dn=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]).padStart(2,"٠");
+function hasTok(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^sb-.*-auth-token/.test(k))return true}}catch(e){}return false}
+async function route(){if(!ME&&hasTok()){const{data}=await SB.auth.getSession();if(data.session){ME=data.session.user;await loadLeads()}}const r=SESS();if(location.hash==="#login"&&!r)return authView("login");if(location.hash==="#signup"&&!r)return authView("signup");if(!r)return landing();app()}
+addEventListener("hashchange",route);
+function landing(){$("#root").innerHTML=`<div class="land"><div class="tour"><div style="--d:0.0s" class="tl ta"><div class="s"></div><div class="r"><b></b><i></i></div><div class="r"><b></b><i></i></div><div class="r"><b></b><i></i></div></div><div style="--d:0.7s" class="tl td"><div class="b"><u></u><u></u><u></u></div><div class="h e"></div><div class="k e e2"><i></i><i></i><i></i></div><div class="bt e e3"></div></div><div style="--d:1.4s" class="tl tc"><div class="line"></div><div class="n">٢</div><div class="n">٥</div><div class="n">١٠</div><p>متابعة</p></div><div style="--d:2.1s" class="tl tb"><div class="m m1"><i></i><i style="width:60%"></i></div><div class="m m2"><i></i></div><span class="ck">✓✓</span></div><div style="--d:2.8s" class="tl ta"><div class="s"></div><div class="r"><b></b><i></i></div><div class="r"><b></b><i></i></div><div class="r"><b></b><i></i></div></div><div style="--d:3.5s" class="tl td"><div class="b"><u></u><u></u><u></u></div><div class="h e"></div><div class="k e e2"><i></i><i></i><i></i></div><div class="bt e e3"></div></div><div style="--d:4.2s" class="tl td"><div class="b"><u></u><u></u><u></u></div><div class="h e"></div><div class="k e e2"><i></i><i></i><i></i></div><div class="bt e e3"></div></div><div style="--d:4.9s" class="tl tc"><div class="line"></div><div class="n">٢</div><div class="n">٥</div><div class="n">١٠</div><p>متابعة</p></div><div style="--d:0.1s" class="tl tb"><div class="m m1"><i></i><i style="width:60%"></i></div><div class="m m2"><i></i></div><span class="ck">✓✓</span></div><div style="--d:0.8s" class="tl ta"><div class="s"></div><div class="r"><b></b><i></i></div><div class="r"><b></b><i></i></div><div class="r"><b></b><i></i></div></div><div style="--d:1.5s" class="tl td"><div class="b"><u></u><u></u><u></u></div><div class="h e"></div><div class="k e e2"><i></i><i></i><i></i></div><div class="bt e e3"></div></div><div style="--d:2.2s" class="tl tc"><div class="line"></div><div class="n">٢</div><div class="n">٥</div><div class="n">١٠</div><p>متابعة</p></div><div style="--d:2.9s" class="tl tc"><div class="line"></div><div class="n">٢</div><div class="n">٥</div><div class="n">١٠</div><p>متابعة</p></div><div style="--d:3.6s" class="tl tb"><div class="m m1"><i></i><i style="width:60%"></i></div><div class="m m2"><i></i></div><span class="ck">✓✓</span></div><div style="--d:4.3s" class="tl ta"><div class="s"></div><div class="r"><b></b><i></i></div><div class="r"><b></b><i></i></div><div class="r"><b></b><i></i></div></div><div style="--d:5.0s" class="tl td"><div class="b"><u></u><u></u><u></u></div><div class="h e"></div><div class="k e e2"><i></i><i></i><i></i></div><div class="bt e e3"></div></div><div style="--d:0.2s" class="tl tc"><div class="line"></div><div class="n">٢</div><div class="n">٥</div><div class="n">١٠</div><p>متابعة</p></div><div style="--d:0.9s" class="tl tb"><div class="m m1"><i></i><i style="width:60%"></i></div><div class="m m2"><i></i></div><span class="ck">✓✓</span></div><div style="--d:1.6s" class="tl tb"><div class="m m1"><i></i><i style="width:60%"></i></div><div class="m m2"><i></i></div><span class="ck">✓✓</span></div><div style="--d:2.3s" class="tl ta"><div class="s"></div><div class="r"><b></b><i></i></div><div class="r"><b></b><i></i></div><div class="r"><b></b><i></i></div></div><div style="--d:3.0s" class="tl td"><div class="b"><u></u><u></u><u></u></div><div class="h e"></div><div class="k e e2"><i></i><i></i><i></i></div><div class="bt e e3"></div></div><div style="--d:3.7s" class="tl tc"><div class="line"></div><div class="n">٢</div><div class="n">٥</div><div class="n">١٠</div><p>متابعة</p></div><div style="--d:4.4s" class="tl tb"><div class="m m1"><i></i><i style="width:60%"></i></div><div class="m m2"><i></i></div><span class="ck">✓✓</span></div><div style="--d:5.1s" class="tl ta"><div class="s"></div><div class="r"><b></b><i></i></div><div class="r"><b></b><i></i></div><div class="r"><b></b><i></i></div></div><div style="--d:0.3s" class="tl ta"><div class="s"></div><div class="r"><b></b><i></i></div><div class="r"><b></b><i></i></div><div class="r"><b></b><i></i></div></div><div style="--d:1.0s" class="tl td"><div class="b"><u></u><u></u><u></u></div><div class="h e"></div><div class="k e e2"><i></i><i></i><i></i></div><div class="bt e e3"></div></div><div style="--d:1.7s" class="tl tc"><div class="line"></div><div class="n">٢</div><div class="n">٥</div><div class="n">١٠</div><p>متابعة</p></div><div style="--d:2.4s" class="tl tb"><div class="m m1"><i></i><i style="width:60%"></i></div><div class="m m2"><i></i></div><span class="ck">✓✓</span></div><div style="--d:3.1s" class="tl ta"><div class="s"></div><div class="r"><b></b><i></i></div><div class="r"><b></b><i></i></div><div class="r"><b></b><i></i></div></div><div style="--d:3.8s" class="tl td"><div class="b"><u></u><u></u><u></u></div><div class="h e"></div><div class="k e e2"><i></i><i></i><i></i></div><div class="bt e e3"></div></div></div><div class="top"><div class="logo"><svg class="lg " viewBox="0 0 100 100"><path d="M48 48V4A44 44 0 0 0 4 48Z"/><path d="M52 48V4A44 44 0 0 1 96 48Z"/><path d="M52 52V96A44 44 0 0 0 96 52Z"/><path d="M48 52V96A44 44 0 0 1 4 52Z"/></svg><b>Leadwise</b></div><div class="row"><a class="btn" href="#login">دخول</a><a class="btn p" href="#signup">إنشاء حساب مجاني</a></div></div>
+<div class="hero"><svg class="lg xl" viewBox="0 0 100 100"><path d="M48 48V4A44 44 0 0 0 4 48Z"/><path d="M52 48V4A44 44 0 0 1 96 48Z"/><path d="M52 52V96A44 44 0 0 0 96 52Z"/><path d="M48 52V96A44 44 0 0 1 4 52Z"/></svg><span class="pill">من أول عميل إلى الموقع الجاهز</span><h1>اعثر على العميل. راسله. تابعه. <em>وابنِ له موقعه.</em></h1><p>منصة واحدة تجد لك أصحاب الأنشطة، وتجهز رسالة العرض، وتذكرك بالمتابعة، وتنشئ لكل عميل موقعاً باسمه.</p><a class="btn p" href="#signup">أنشئ حسابك</a></div>
+<div class="steps"><div class="card" style="--c:var(--iy)"><b>٠١</b><h3>اعثر</h3><p style="color:var(--mu)">ابحث عن أنشطة في مدينتك وأضفها بضغطة.</p></div><div class="card" style="--c:var(--md)"><b>٠٢</b><h3>راسل</h3><p style="color:var(--mu)">رسالة جاهزة باسم النشاط، تفتح في واتساب.</p></div><div class="card" style="--c:var(--vg)"><b>٠٣</b><h3>تابع</h3><p style="color:var(--mu)">تنبيه بموعد كل متابعة بعد ٢ و٥ و١٠ أيام.</p></div><div class="card" style="--c:var(--bn)"><b>٠٤</b><h3>أنشئ</h3><p style="color:var(--mu)">موقع جاهز لكل عميل برابط عام بضغطة.</p></div></div></div>`}
+function authView(m){const s=m==="signup";$("#root").innerHTML=`<div class="auth"><div class="logo" style="justify-content:center;margin-bottom:22px"><svg class="lg " viewBox="0 0 100 100"><path d="M48 48V4A44 44 0 0 0 4 48Z"/><path d="M52 48V4A44 44 0 0 1 96 48Z"/><path d="M52 52V96A44 44 0 0 0 96 52Z"/><path d="M48 52V96A44 44 0 0 1 4 52Z"/></svg><b>Leadwise</b></div><div class="card"><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--p2);border:1px solid var(--line);border-radius:99px;padding:5px;margin-bottom:20px"><a href="#signup" onclick="setTimeout(route,0)" style="text-align:center;padding:10px;border-radius:99px;font-weight:700;${s?'background:var(--ac,#E8A317);color:#15100D':'color:var(--mu)'}">إنشاء حساب</a><a href="#login" onclick="setTimeout(route,0)" style="text-align:center;padding:10px;border-radius:99px;font-weight:700;${!s?'background:var(--ac,#E8A317);color:#15100D':'color:var(--mu)'}">دخول</a></div><h2 style="margin-bottom:6px">${s?"إنشاء حساب مجاني":"أهلاً بعودتك"}</h2><p style="color:var(--mu);margin-bottom:14px;font-size:14px">${s?"بالبريد وكلمة المرور، بدون بطاقة وبدون تأكيد بريد. تبدأ فوراً.":"ادخل ببريدك وكلمة المرور."}</p>
+${s?'<label>الاسم</label><input id="nm">':""}<label>البريد الإلكتروني</label><input id="em" type="email" dir="ltr"><label>كلمة المرور</label><input id="pw" type="password" dir="ltr"><div class="err" id="er"></div>
+<button class="btn p" style="width:100%;justify-content:center" onclick="auth('${m}')">${s?"إنشاء الحساب":"دخول"}</button>
+<p style="text-align:center;margin-top:16px;color:var(--mu)">${s?'لديك حساب؟ <a href="#login" style="color:var(--ac)">دخول</a>':'ليس لديك حساب؟ <a href="#signup" style="color:var(--ac)">سجّل الآن</a>'}</p></div></div>`}
+async function auth(m){const em=$("#em").value.trim().toLowerCase(),pw=$("#pw").value;
+if(!/^\S+@\S+\.\S+$/.test(em))return $("#er").textContent="البريد غير صحيح";if(pw.length<8)return $("#er").textContent="كلمة المرور 8 أحرف على الأقل";
+$("#er").textContent="جارٍ التحقق...";let r;
+if(m==="signup")r=await SB.auth.signUp({email:em,password:pw,options:{data:{name:$("#nm").value||em}}});else r=await SB.auth.signInWithPassword({email:em,password:pw});
+if(r.error)return $("#er").textContent=({"User already registered":"هذا البريد مسجل بالفعل","Invalid login credentials":"بيانات الدخول غير صحيحة"})[r.error.message]||r.error.message;
+if(!r.data.session)return $("#er").textContent="تحقق من بريدك لتأكيد الحساب";
+ME=r.data.user;await loadLeads();view="dash";sel=null;location.hash="";route()}
+async function logout(){await SB.auth.signOut();ME=null;CACHE=[];view="dash";sel=null;location.hash="";route()}
+function nav(v){view=v;sel=null;closeMore();app()}
+function app(){const d=DB(),u=USERS()[SESS()];
+ const SIDE=[["home","الرئيسية"],["web","المواقع"],["leads","العملاء"],["more","المزيد"]];
+ const V={dash:home,home:home,web:web,clip:clip,design:design,ads:ads,content:content,sites,find,leads,follow,settings,plans,queue,harvest,channels};
+ const body=(V[view]||home)(d);
+ $("#root").innerHTML=`<div class="app"><aside class="side"><div class="logo" style="margin:4px 10px 22px"><svg class="lg " viewBox="0 0 100 100"><path d="M48 48V4A44 44 0 0 0 4 48Z"/><path d="M52 48V4A44 44 0 0 1 96 48Z"/><path d="M52 52V96A44 44 0 0 0 96 52Z"/><path d="M48 52V96A44 44 0 0 1 4 52Z"/></svg><b>Leadwise</b></div>${SIDE.map(([k,t])=>k==="more"?`<a onclick="more()">${t}</a>`:`<a class="${view===k?"on":""}" onclick="nav('${k}')">${t}</a>`).join("")}<div style="flex:1"></div><a onclick="logout()">خروج (${E(u.name)})</a></aside><main class="main">${body}</main>${bnav()}
+ <div id="msheet" class="msheet" hidden onclick="if(event.target===this)closeMore()"><div class="msheet-in"><div class="row" style="justify-content:space-between;margin-bottom:12px"><h3 style="margin:0">كل الأدوات</h3><button class="btn" onclick="closeMore()">إغلاق</button></div><div class="mgrid"><a onclick="nav('sites')">المواقع</a><a onclick="nav('content')">المحتوى</a><a onclick="nav('leads')">العملاء</a><a onclick="nav('find')">اعثر على عملاء</a><a onclick="nav('queue')">طابور الإرسال</a><a onclick="nav('follow')">المتابعات</a><a onclick="nav('channels')">قنوات الإرسال</a><a onclick="nav('harvest')">حالة الجمع</a><a onclick="nav('plans')">الباقات</a><a onclick="nav('settings')">حسابي</a><a onclick="logout()">خروج</a></div></div></div></div>`}
+const due=d=>d.leads.filter(l=>l.status==="contacted").map(l=>{const ev=l.log.filter(x=>x.s==="contacted"||x.ev==="sent"),n=ev.length;if(!n)return null;const when=new Date(ev[n-1].t);when.setDate(when.getDate()+FOLLOW[Math.min(n,FOLLOW.length)-1]);return n<=FOLLOW.length&&when<=new Date()?{l,n,when}:null}).filter(Boolean);
+function dash(d){const n=d.leads.length,pub=d.leads.filter(l=>l.published).length;
+const rows=d.leads.slice(0,8).map(l=>`<div class="nrow" onclick="sel='${l.id}';app()"><b>${E(l.name)}</b><span>${l.published?"منشور":"مسودة"}</span></div>`).join("");
+return `<section class="home">
+<div class="eyebrow">لوحة التحكم</div>
+<div class="stat"><b>${pub}</b><span>مواقع منشورة</span></div>
+<p class="lead">${n===0?"لسه مفيش عملاء. أضف أول عميل وابدأ.":n===1?"عندك عميل واحد في الحساب.":n===2?"عندك عميلين في الحساب.":`عندك ${n} عملاء في الحساب.`}</p>
+<div class="row"><button class="btn p" onclick="nav('leads')">إضافة عميل</button></div>
+${rows?`<div class="names">${rows}</div>`:""}
+</section>`}
+function mk(x){const p=phone(x.phone);if(!x.name||p.length<10)return null;return{name:x.name.trim(),category:x.category||"service",phone:p,city:x.city||"",address:x.address||"",email:x.email||"",hours:x.hours||"",services:(x.services||"").split("|").map(s=>s.trim()).filter(Boolean)}}
+async function ins(rows){rows=rows.filter(Boolean);if(!rows.length)return 0;if((PROFILE&&PROFILE.plan||"free")==="free"&&CACHE.length+rows.length>25){alert("الباقة المجانية حتى 25 عميلاً. اطلع على صفحة الباقات.");return 0}const{data,error}=await SB.from("leads").upsert(rows,{onConflict:"user_id,phone",ignoreDuplicates:true}).select();if(error){alert(error.message);return 0}await loadLeads();return data.length}
+let FOUND=[];
+const FIND_KINDS=[
+ ["restaurant","مطاعم وكافيهات","مطعم",'["amenity"~"restaurant|cafe|fast_food|bakery"]',"restaurant"],
+ ["clinic","عيادات وأطباء","عيادة",'["amenity"~"clinic|doctors|dentist|pharmacy|veterinary"]',"clinic"],
+ ["repair","صيانة وورش","صيانة",'["craft"~"electronics_repair|plumber|electrician|hvac|car_repair"]',"repair"],
+ ["shop","محلات ومعارض","محل",'["shop"~"furniture|appliance|electronics|clothes|shoes|jewelry|mobile_phone|hardware|car"]',"showroom"],
+ ["beauty","تجميل وحلاقة","كوافير",'["shop"~"hairdresser|beauty"]',"service"],
+ ["fitness","جيم ورياضة","جيم",'["leisure"~"fitness_centre|sports_centre"]',"service"],
+ ["hotel","فنادق","فندق",'["tourism"~"hotel|guest_house"]',"service"],
+ ["office","مكاتب وخدمات","مكتب",'["office"]',"service"]
+];
+const CITIES=["طنطا","المنصورة","القاهرة","الجيزة","الإسكندرية","الزقازيق","دمنهور","كفر الشيخ","بنها","شبين الكوم"];
+const kindOf=k=>FIND_KINDS.find(x=>x[0]===k)||FIND_KINDS[0];
+function saveFind(){try{localStorage.setItem("lw_find",JSON.stringify({city:$("#fc").value.trim(),kind:$("#fk").value}))}catch(e){}}
+function pickCity(c){$("#fc").value=c;saveFind()}
+function mapsOpen(){const c=$("#fc").value.trim(),k=$("#fk").value;if(!c)return alert("اكتب المدينة أولاً");window.open("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(kindOf(k)[1]+" في "+c),"_blank","noopener")}
+function find(d){let last={};try{last=JSON.parse(localStorage.getItem("lw_find")||"{}")}catch(e){}
+ const city=last.city||"طنطا",kind=last.kind||"restaurant";
+ return `<h2>اعثر على عملاء</h2><div class="sub">ابحث في خرائط جوجل وأضف النشاط بضغطة. البحث المباشر من OpenStreetMap موجود تحت، لكن تغطيته في مدن الدلتا ضعيفة.</div>
+ <div class="card" style="margin-bottom:16px">
+  <label>المدينة</label><input id="fc" value="${E(city)}" onchange="saveFind()">
+  <div class="chips">${CITIES.map(c=>`<span class="chip" onclick="pickCity('${c}')">${c}</span>`).join("")}</div>
+  <label>النشاط</label><select id="fk" onchange="saveFind()">${FIND_KINDS.map(k=>`<option value="${k[0]}"${k[0]===kind?" selected":""}>${k[1]}</option>`).join("")}</select>
+  <div class="row"><button class="btn p" onclick="mapsOpen()">افتح خرائط جوجل</button><button class="btn" id="fb" onclick="doFind()">ابحث في OpenStreetMap</button></div>
+  <p style="color:var(--mu);font-size:12px;margin-top:10px">خرائط جوجل مجانية بلا مفتاح: تفتح بحثاً جاهزاً بالمدينة والنشاط، تنسخ الرقم من المكان ثم تضيفه تحت.</p>
+ </div>
+ ${harvestCard()}
+ ${quickAdd()}
+ <div id="fr">${findList()}</div>`}
+function harvestCard(){return `<div class="card" style="margin-bottom:16px"><h3 style="margin-bottom:4px;font-size:16px">اجمع العملاء تلقائياً</h3><p style="color:var(--mu);font-size:13px">اطلب جمعاً بالمدينة والنشاط. وكيل الجمع يفتح خرائط جوجل في متصفح، يقرأ الاسم والرقم والعنوان، ويضيفها لحسابك.</p>
+ <div class="row" style="margin-top:10px"><button class="btn p" onclick="askHarvest()">اطلب جمع</button></div><div id="hst" style="margin-top:10px;color:var(--mu);font-size:13px"></div></div>`}
+async function askHarvest(){const c=$("#fc").value.trim(),k=$("#fk").value;if(!c)return alert("اكتب المدينة أولاً");
+ const r=await SB.rpc("harvest_request",{p_city:c,p_kind:k,p_label:kindOf(k)[1]});if(r.error)return alert(r.error.message);
+ const d=r.data||{};if(!d.ok)return alert("تعذر: "+d.error);
+ $("#hst").textContent=d.existing?"الطلب موجود بالفعل وفي الانتظار.":"أُرسل الطلب. سيبدأ وكيل الجمع خلال دقائق.";
+ harvestPoll()}
+function harvestPoll(){clearInterval(window._hp);
+ window._hp=setInterval(async()=>{const r=await SB.from("harvest_jobs").select("status,found,added").order("created_at",{ascending:false}).limit(1);
+ const j=(r.data||[])[0],el=$("#hst");if(!j||!el)return;
+ const M={queued:"في الانتظار — لم يبدأ الجمع بعد",claimed:"جارٍ الجمع الآن",done:"تم: أُضيف "+j.added+" عميلاً من "+j.found+" نتيجة",failed:"فشل الجمع، جرّب مرة أخرى",cancelled:"أُلغي"};
+ el.textContent=M[j.status]||j.status;
+ if(j.status==="done"){clearInterval(window._hp);alert("تم الجمع: أُضيف "+j.added+" عميلاً من "+j.found+" نتيجة");loadLeads().then(()=>{if(view==="find")app()})}},5000)}
+function quickAdd(){return `<div class="card" style="margin-bottom:16px"><h3 style="margin-bottom:4px;font-size:16px">أضف نشاطاً وجدته</h3><p style="color:var(--mu);font-size:13px;margin-bottom:10px">الاسم والموبايل فقط. المدينة والنشاط مأخوذان من الاختيار فوق.</p>
+ <div class="row" style="align-items:flex-end"><div style="flex:1;min-width:150px"><label>الاسم</label><input id="q1" style="margin-bottom:0"></div><div style="flex:1;min-width:150px"><label>الموبايل</label><input id="q2" dir="ltr" placeholder="01012345678" style="margin-bottom:0"></div></div>
+ <div class="row" style="margin-top:12px"><button class="btn p" onclick="addQuick()">أضف العميل</button></div></div>`}
+async function addQuick(){const c=$("#fc").value.trim(),k=$("#fk").value,n=$("#q1").value.trim(),ph=$("#q2").value.trim();
+ if(!n||!ph)return alert("اكتب الاسم والرقم");
+ if(!/^20(10|11|12|15)\d{8}$/.test(phone(ph)))return alert("الرقم يجب أن يكون موبايل مصري: 010 أو 011 أو 012 أو 015");
+ const n2=await ins([mk({name:n,phone:ph,city:c,category:kindOf(k)[4],services:""})]);
+ if(n2){$("#q1").value="";$("#q2").value="";alert("أُضيف العميل")}}
+function findList(){if(!FOUND.length)return"";
+ const mob=FOUND.filter(x=>x.mob).length;
+ return `<div class="card" style="padding:14px"><div class="row" style="justify-content:space-between;margin-bottom:10px"><b>${FOUND.length} نتيجة · ${mob} موبايل</b><div class="row"><button class="btn" onclick="toggleAll(true)">تحديد الكل</button><button class="btn" onclick="toggleAll(false)">إلغاء</button></div></div>
+ ${FOUND.map((x,i)=>`<label class="frow"><input type="checkbox" class="chk" data-i="${i}" ${x.mob?"checked":""} ${x.mob?"":"disabled"}><div><b>${E(x.name)}</b><div class="fmeta">${E(x.address||x.city)} · <span dir="ltr">${E(x.phone)}</span>${x.mob?"":" · ليس موبايل"}</div></div></label>`).join("")}
+ <div class="row" style="margin-top:12px"><button class="btn p" onclick="addFound()">أضف المحدد إلى عملائي</button></div></div>`}
+function toggleAll(on){document.querySelectorAll(".chk").forEach(c=>c.checked=on)}
+const OV=["https://overpass-api.de/api/interpreter","https://overpass.kumi.systems/api/interpreter","https://overpass.private.coffee/api/interpreter"];
+async function ovFetch(q){for(const u of OV){try{const c=new AbortController(),t=setTimeout(()=>c.abort(),16000);
+ const r=await fetch(u,{method:"POST",body:"data="+encodeURIComponent(q),signal:c.signal});clearTimeout(t);if(!r.ok)continue;
+ const d=await r.json();if(d&&Array.isArray(d.elements))return d}catch(e){}}return null}
+async function nomFetch(city,kind){try{const r=await fetch("https://nominatim.openstreetmap.org/search?format=json&extratags=1&limit=40&accept-language=ar&q="+encodeURIComponent(kind+" "+city));
+ if(!r.ok)return null;const d=await r.json();return Array.isArray(d)?d:null}catch(e){return null}}
+const isMob=p=>/^20(10|11|12|15)\d{8}$/.test(phone(p));
+async function doFind(){const c=$("#fc").value.trim(),k=$("#fk").value,b=$("#fb");if(!c)return alert("اكتب المدينة");saveFind();
+ b.disabled=true;b.textContent="جارٍ البحث...";$("#fr").innerHTML='<div class="card" style="color:var(--mu)">جارٍ البحث في OpenStreetMap...</div>';
+ try{
+  const g=await(await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&accept-language=ar&q="+encodeURIComponent(c+", مصر"))).json();
+  if(!g.length)throw new Error("لم نجد المدينة");
+  const[bs,bn,bw,be]=g[0].boundingbox,ex=.12,bb=`${+bs-ex},${+bw-ex},${+bn+ex},${+be+ex}`;
+  const f=kindOf(k)[3];
+  const q=`[out:json][timeout:25];(nwr${f}["phone"](${bb});nwr${f}["contact:phone"](${bb}););out center tags 150;`;
+  const r=await ovFetch(q);
+  let rows=[];
+  if(r)rows=r.elements.map(e=>{const t=e.tags||{},ph=(t.phone||t["contact:phone"]||"").split(";")[0].trim(),nm=t["name:ar"]||t.name||"";
+   const st=[t["addr:street"],t["addr:housenumber"]].filter(Boolean).join(" ");
+   return{name:nm,phone:ph,category:kindOf(k)[4],city:c,address:st,email:t.email||t["contact:email"]||""}});
+  else{const nn=await nomFetch(c,kindOf(k)[2]);
+   rows=(nn||[]).map(x=>{const t=x.extratags||{};return{name:(x.display_name||"").split(",")[0],phone:(t.phone||t["contact:phone"]||"").trim(),category:kindOf(k)[4],city:c,address:(x.display_name||"").split(",").slice(1,3).join(", "),email:t.email||""}});}
+  const seen=new Set();
+  FOUND=rows.filter(x=>x.name&&x.phone&&phone(x.phone).length>=10&&!seen.has(phone(x.phone))&&seen.add(phone(x.phone))).map(x=>({...x,mob:isMob(x.phone)}));
+  $("#fr").innerHTML=FOUND.length?findList():'<div class="card" style="color:var(--mu)">لا يوجد رقم موبايل مسجل لهذا النشاط في هذه المدينة على OpenStreetMap. هذه حال معظم مدن الدلتا، والنتائج هناك أرقام أرضية لا تصلح لواتساب. استخدم خرائط جوجل: افتح البحث، انسخ رقم المكان، وأضفه بالاسم والرقم فوق.</div>';
+ }catch(e){$("#fr").innerHTML='<div class="card" style="color:#f08a9a">تعذر البحث: '+E(e.message)+'</div>'}
+ b.disabled=false;b.textContent="ابحث في OpenStreetMap"}
+async function addFound(){const rows=[...document.querySelectorAll(".chk:checked")].map(c=>FOUND[+c.dataset.i]).map(x=>mk({...x,services:""}));const n=await ins(rows);alert(n+" عميل أضيفوا");if(n){FOUND=[];nav("leads")}}
+function leads(d){if(sel)return detail(d);
+ const rows=d.leads.map(l=>`<div class="nrow" onclick="sel='${l.id}';app()"><b>${E(l.name)}</b><span>${E(l.city||"")||ST[l.status]}</span></div>`).join("");
+ return `<section class="home">
+ <div class="eyebrow">العملاء</div>
+ <div class="stat"><b>${d.leads.length}</b><span>عميل في الحساب</span></div>
+ <div class="row"><button class="btn p" onclick="document.getElementById('af').hidden=!document.getElementById('af').hidden">إضافة عميل</button><label class="btn" style="cursor:pointer;margin:0">رفع CSV<input type="file" accept=".csv" hidden onchange="csv(this.files[0])"></label></div>
+ <div id="af" hidden style="margin-top:22px;text-align:right"><div class="grid2"><div><label>الاسم</label><input id="a1"><label>الهاتف</label><input id="a2" dir="ltr"><label>المدينة</label><input id="a3"></div><div><label>النشاط</label><select id="a4">${Object.entries(CAT).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join("")}</select><label>الخدمات (افصل بينها بـ |)</label><input id="a5"><label>البريد (اختياري)</label><input id="a6" dir="ltr"></div></div><button class="btn p" style="margin-top:12px" onclick="addOne()">حفظ</button></div>
+ ${rows?`<div class="names">${rows}</div>`:`<div class="names"><div class="nrow"><b>لسه مفيش عملاء</b><span></span></div></div>`}
+ </section>`}
+async function addOne(){const n=await ins([mk({name:$("#a1").value,phone:$("#a2").value,city:$("#a3").value,category:$("#a4").value,services:$("#a5").value,email:$("#a6").value})]);if(!n)return alert("تحقق من الاسم والهاتف، أو أن العميل مضاف مسبقاً");app()}
+async function csv(f){const t=await f.text(),r=t.trim().split(/\r?\n/),h=r[0].split(",").map(x=>x.trim());const rows=r.slice(1).map(x=>{const c=x.split(","),o={};h.forEach((k,i)=>o[k]=(c[i]||"").trim());return mk(o)});const n=await ins(rows);alert(n+" عميل أضيفوا");app()}
+function site(l){return window.siteHTML(l)}
+function msgs(l,u){const url=l.url||"[رابط المعاينة]",me=USERS()[SESS()].name,f=`السلام عليكم، معك ${me}، مطوّر مواقع.\nجهّزت لكم نموذجاً مجانياً لموقع ${l.name} باسمكم وبياناتكم:\n${url}\nإذا أعجبكم اكتبوا «مهتم» وأكمل معكم.`;
+return[f,`السلام عليكم، أتابع معكم بخصوص نموذج موقع ${l.name}: ${url}\nهل شاهدتموه؟ يسعدني أي ملاحظة.`,`السلام عليكم، نموذج موقع ${l.name} ما زال متاحاً: ${url}\nيمكنني تعديل أي شيء قبل أن تقرروا.`,`آخر متابعة بخصوص موقع ${l.name}. إذا أصبح الوقت مناسباً اكتبوا لي «مهتم» وأجهزه فوراً. شكراً لوقتكم.`]}
+function fuTxt(l){return `أهلاً بفريق ${l.name}، كنت بعتلكم من كام يوم موقع موبايل جاهز لشغلكم. شفتوه؟ لو حابين نبدأ التجربة المجانية ١٠ أيام ابعتوا "مهتم".`}
+function fuReset(id){$("#fu").value=fuTxt(CACHE.find(x=>x.id===id))}
+async function queueFollow(id){const l=CACHE.find(x=>x.id===id),b=($("#fu").value||"").trim();if(!b)return alert("اكتب نص الرسالة أولاً");const r=await SB.rpc("outbox_queue",{k:PROFILE&&PROFILE.api_key,p_phone:l.phone,p_body:b,p_campaign:"followup"});if(r.error)return alert("تعذر: "+r.error.message);const d=r.data||{};if(!d.ok)return alert(d.error==="already_queued"?"هذه الرسالة في الطابور بالفعل":d.error==="bad_phone"?"رقم العميل غير صالح للإرسال":d.error==="no_lead"?"لم يُعثر على العميل":"تعذر: "+d.error);await loadCh();alert("أُضيفت إلى طابور الإرسال");app()}
+function sites(d){const L=d.leads,pub=L.filter(l=>l.published).length;
+ const rows=L.map(l=>`<div class="nrow" onclick="sel='${l.id}';view='leads';app()"><b>${E(l.name)}</b><span>${l.published?"منشور":"مسودة"}</span></div>`).join("");
+ return `<section class="home">
+ <div class="eyebrow">المواقع</div>
+ <div class="stat"><b>${pub}</b><span>موقع منشور من ${L.length}</span></div>
+ <div class="row"><button class="btn p" onclick="nav('find')">اعثر على عميل جديد</button></div>
+ ${rows?`<div class="names">${rows}</div>`:`<div class="names"><div class="nrow"><b>لسه مفيش مواقع</b><span></span></div></div>`}
+ </section>`}
+function siteEdit(l){return `<div class="card" style="margin-bottom:14px"><h3 style="margin-bottom:10px">بيانات الموقع</h3>
+ <label>الاسم</label><input id="e1" value="${E(l.name)}">
+ <div class="row" style="align-items:flex-end"><div style="flex:1;min-width:140px"><label>النشاط</label><select id="e2">${Object.entries(CAT).map(([k,v])=>`<option value="${k}"${l.category===k?" selected":""}>${v[0]}</option>`).join("")}</select></div><div style="flex:1;min-width:140px"><label>ساعات العمل</label><input id="e4" value="${E(l.hours||"")}"></div></div>
+ <label>الخدمات (افصل بينها بـ |)</label><input id="e3" value="${E((l.services||[]).join(" | "))}">
+ <label>العنوان</label><input id="e5" value="${E(l.address||"")}">
+ <label>رابط صورة للموقع (اختياري)</label><input id="e6" dir="ltr" value="${E(l.photo||"")}" placeholder="https://...">
+ <button class="btn p" onclick="saveLead('${l.id}')">حفظ التعديلات</button></div>`}
+async function saveLead(id){const u={name:$("#e1").value.trim(),category:$("#e2").value,services:$("#e3").value.split("|").map(s=>s.trim()).filter(Boolean),hours:$("#e4").value.trim(),address:$("#e5").value.trim(),photo:$("#e6").value.trim()};
+ if(!u.name)return alert("الاسم مطلوب");
+ const{error}=await SB.from("leads").update(u).eq("id",id);if(error)return alert(error.message);
+ Object.assign(CACHE.find(x=>x.id===id),u);alert("حُفظت التعديلات");app()}
+function detail(d){const l=d.leads.find(x=>x.id===sel),m=msgs(l),n=l.log.filter(x=>x.s==="contacted"||x.ev==="sent").length,i=Math.min(n,3);
+return`<a onclick="sel=null;app()" style="color:var(--mu);cursor:pointer">‹ العودة</a><h2 style="margin-top:8px">${E(l.name)}</h2><div class="sub"><span class="tag t-${l.status}">${ST[l.status]}</span> · <span dir="ltr">+${l.phone}</span></div>
+<div class="grid2"><div><div class="card" style="margin-bottom:14px"><h3 style="margin-bottom:10px">${n?"رسالة المتابعة رقم "+n:"رسالة العرض الأولى"}</h3><pre id="m">${E(m[i])}</pre><div class="row" style="margin-top:12px">${l.published&&CH.whatsapp&&CH.whatsapp.status==="connected"?`<button class="btn p" onclick="autoSend('${l.id}')">أضف للإرسال التلقائي</button>`:""}<button class="btn" onclick="navigator.clipboard.writeText($('#m').textContent)">نسخ</button><a class="btn p" target="_blank" href="https://wa.me/${l.phone}?text=${encodeURIComponent(m[i])}">فتح في واتساب</a></div><p style="color:var(--mu);font-size:13px;margin-top:10px">لا يتم الإرسال تلقائياً. أنت تراجع الرسالة وترسلها.</p></div>
+<div class="card" style="margin-bottom:14px"><h3 style="margin-bottom:10px">متابعة مخصصة</h3><p style="color:var(--mu);font-size:13px;margin-bottom:6px">نص جاهز يمكنك تعديله. يُضاف لطابور الإرسال بنفس الحد اليومي والفواصل الزمنية.</p><textarea id="fu" rows="4">${E(fuTxt(l))}</textarea><div class="row"><button class="btn p" onclick="queueFollow('${l.id}')">أضف إلى طابور الإرسال</button><button class="btn" onclick="fuReset('${l.id}')">استعادة النص</button></div></div>
+<div class="card"><h3 style="margin-bottom:10px">الحالة</h3><div class="row">${Object.entries(ST).map(([k,t])=>`<button class="btn" onclick="setS('${l.id}','${k}')">${t}</button>`).join("")}</div><label style="display:block;margin-top:14px">رابط الموقع</label><input id="u" dir="ltr" value="${E(l.url||"")}" onchange="setU('${l.id}',this.value)"></div><div class="card" style="margin-top:14px"><h3 style="margin-bottom:8px">النشر</h3><p style="color:var(--mu);margin-bottom:12px">${l.published?"الموقع منشور ويفتحه أي شخص لديه الرابط.":"انشر الموقع ليحصل على رابط عام تُرسله للعميل."}</p><div class="row"><button class="btn p" onclick="pub('${l.id}',${!l.published})">${l.published?"إلغاء النشر":"نشر الموقع"}</button>${l.published?`<a class="btn" target="_blank" href="${pubUrl(l.id)}">فتح الموقع</a>`:""}</div></div></div>
+${siteEdit(l)}<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:12px"><h3>معاينة الموقع</h3><div class="row"><button class="btn" onclick="dl('${l.id}')">تنزيل HTML</button><button class="btn" onclick="dlseo('${l.id}')">ملفات الظهور</button></div></div><iframe srcdoc="${E(site(l))}"></iframe></div></div>`}
+async function setS(id,st){const l=CACHE.find(x=>x.id===id);const log=[...l.log,{s:st,t:new Date().toISOString()}];const{error}=await SB.from("leads").update({status:st,log}).eq("id",id);if(error)return alert(error.message);l.status=st;l.log=log;app()}
+const pubUrl=id=>location.origin+location.pathname.replace(/[^/]*$/,"")+"s.html?id="+id;
+async function pub(id,on){const l=CACHE.find(x=>x.id===id),upd={published:on};if(on)upd.url=pubUrl(id);const{error}=await SB.from("leads").update(upd).eq("id",id);if(error)return alert(error.message);Object.assign(l,upd);app()}
+async function setU(id,v){await SB.from("leads").update({url:v}).eq("id",id);CACHE.find(x=>x.id===id).url=v}
+function dl(id){const l=CACHE.find(x=>x.id===id),a=document.createElement("a");a.href=URL.createObjectURL(new Blob([site(l)],{type:"text/html"}));a.download="index.html";a.click()}
+function dlseo(id){const l=CACHE.find(x=>x.id===id);if(!window.siteFiles)return alert("حدّث الصفحة أولاً");const f=window.siteFiles(l);const d=(n,t)=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/plain"}));a.download=n;a.click()};d("sitemap.xml",f.sitemap);setTimeout(()=>d("robots.txt",f.robots),500)}
+
+let SKIP=[];const CAPK="lw_cap";const capv=()=>+(localStorage.getItem(CAPK)||20);
+const sentToday=d=>d.leads.reduce((a,l)=>a+l.log.filter(x=>x.s==="contacted"&&new Date(x.t).toDateString()===new Date().toDateString()).length,0);
+function queue(d){const cap=capv(),done=sentToday(d),left=Math.max(0,cap-done),c=d.leads.filter(l=>["new","built"].includes(l.status)&&/^20(10|11|12|15)\d{8}$/.test(l.phone)&&!SKIP.includes(l.id)).sort((a,b)=>(b.published?1:0)-(a.published?1:0)),l=c[0];
+const head=`<h2>طابور الإرسال</h2><div class="sub">أرسل عميلاً واحداً في كل مرة. الحد اليومي يحميك من حظر الرقم.</div><div class="card" style="margin-bottom:14px"><div class="row" style="justify-content:space-between"><div><b style="font-size:26px">${done}</b> / ${cap} أُرسلت اليوم</div><div class="row"><label style="margin:0">الحد اليومي</label><input type="number" min="1" max="60" value="${cap}" style="width:80px" onchange="localStorage.setItem(CAPK,Math.max(1,Math.min(60,+this.value||20)));app()"></div></div><div style="height:8px;background:#ffffff14;border-radius:8px;margin-top:12px"><div style="height:8px;border-radius:8px;background:var(--ac,#E8A317);width:${Math.min(100,done/cap*100)}%"></div></div></div>`;
+if(!l)return head+'<div class="card" style="color:var(--mu)">لا يوجد عملاء جدد في الطابور. استورد أو اجمع عملاء من صفحة "حالة الجمع".</div>';
+if(!left)return head+'<div class="card"><h3>وصلت للحد اليومي</h3><p style="color:var(--mu);margin-top:8px">كمّل غداً. '+c.length+' عميل ينتظرون.</p></div>';
+const m=msgs(l)[0];
+return head+`<div class="card"><div class="row" style="justify-content:space-between"><h3>${E(l.name)}</h3><span style="color:var(--mu)">${c.length} في الطابور (أرقام موبايل فقط، الأرضي لا يستقبل واتساب)</span></div><div dir="ltr" style="text-align:right;color:var(--mu);margin:6px 0">${E(l.phone)} · ${E(l.city||"")}</div>
+<pre id="m">${E(m)}</pre>
+<div class="row" style="margin-top:12px">${l.published?`<a class="btn p" target="_blank" href="https://wa.me/${l.phone}?text=${encodeURIComponent(m)}" onclick="setTimeout(()=>setS('${l.id}','contacted'),500)">٢. افتح واتساب وأرسل</a>`:`<button class="btn p" onclick="pub('${l.id}',true)">١. انشر موقعه أولاً</button>`}<button class="btn" onclick="navigator.clipboard.writeText($('#m').textContent)">نسخ</button><button class="btn" onclick="SKIP.push('${l.id}');app()">تخطي</button></div>
+<p style="color:var(--mu);font-size:13px;margin-top:10px">يُفتح واتساب برسالة جاهزة وأنت تضغط إرسال. أي رد فيه سعر يمرّ عليك أنت أولاً.</p></div>`}
+
+let CHT=null;
+function chPair(){let v=((document.getElementById("wph")||{}).value||"").replace(/\D/g,"");if(/^01\d{9}$/.test(v))v="20"+v.slice(1);if(v.length<11||v.length>15){const e=document.getElementById("wperr");if(e)e.textContent="اكتب رقم واتساب كاملاً، مثال 201012345678";return}document.getElementById("wph").value=v;chConnect("connect")}
+async function chConnect(act){const ph=(document.getElementById("wph")||{}).value||"";const{error}=await SB.rpc("channel_connect",{ch:"whatsapp",act,phone:ph});if(error){console.warn(error);CH.whatsapp={channel:"whatsapp",status:"connecting",detail:"العامل يتجهز، جاري التشغيل. حاول مرة ثانية بعد دقيقة.",qr:"",pair_code:"",updated_at:new Date().toISOString()};app();return}CH.whatsapp={channel:"whatsapp",status:act==="connect"?"connecting":"not_connected",detail:"",qr:"",pair_code:"",updated_at:new Date().toISOString()};app();chPoll()}
+function chPoll(){clearInterval(CHT);CHT=setInterval(async()=>{if(view!=="channels"){clearInterval(CHT);return}const ae=document.activeElement;if(ae&&ae.id==="wph")return;await loadCh();app()},4000)}
+async function cancelOb(id){await SB.from("outbox").update({status:"cancelled"}).eq("id",id).eq("status","queued");await loadCh();app()}
+function channels(d){const w=CH.whatsapp||{status:"not_connected"},age=w.updated_at?(Date.now()-new Date(w.updated_at))/6e4:0,stale=w.status!=="not_connected"&&age>3&&w.status!=="needs_qr"||(w.status==="connecting"&&age>2);
+const B={not_connected:["غير مربوط","t-new"],connecting:["جاري التجهيز","t-contacted"],needs_qr:["بانتظار المسح","t-contacted"],connected:["مربوط","t-built"],error:["خطأ","t-lost"]}[w.status]||["—","t-new"];
+let body="";
+if(w.status==="not_connected"||w.status==="error")body=`<p style="color:var(--mu);margin:8px 0">اربط رقم واتساب نشاطك. الأسهل من نفس الهاتف: اكتب رقم واتساب بالصيغة الدولية، يظهر لك رمز من ٨ خانات، وتدخله في واتساب: الأجهزة المرتبطة ثم ربط جهاز ثم "الربط برقم الهاتف".</p>${w.detail?`<p class="err">${E(w.detail)}</p>`:""}<label style="display:block;margin:10px 0 6px;color:var(--mu);font-size:13px">رقم واتساب (مثال 201012345678 أو 01012345678)</label><input id="wph" dir="ltr" inputmode="tel" placeholder="201012345678" style="width:100%;max-width:300px;margin:0 0 10px"><div class="row"><button class="btn p" onclick="chPair()">ربط برمز</button><button class="btn" onclick="chConnect('connect')">ربط بـ QR (من جهاز آخر)</button></div><p id="wperr" class="err" style="margin-top:8px"></p>`;
+else if(w.status==="connecting")body=`<p style="color:var(--mu);margin:8px 0">يجهّز وكيل الإرسال الجلسة. يستغرق دقيقة تقريباً.</p><button class="btn" onclick="chConnect('disconnect')">إلغاء</button>`;
+else if(w.status==="needs_qr")body=w.pair_code?`<p style="color:var(--mu);margin:8px 0">في واتساب: الأجهزة المرتبطة ثم ربط جهاز ثم "الربط برقم الهاتف"، وأدخل الرمز:</p><div dir="ltr" style="font:800 34px Alexandria;letter-spacing:6px;color:var(--iy);margin:10px 0;text-align:center">${E(w.pair_code)}</div><p style="color:var(--mu);font-size:13px;text-align:center">الرمز صالح لدقائق قليلة. بعد إدخاله ينتقل الكارت تلقائياً إلى "مربوط".</p><button class="btn" style="margin-top:10px" onclick="chConnect('disconnect')">إلغاء</button>`:`<p style="color:var(--mu);margin:8px 0">افتح واتساب في هاتفك ثم الإعدادات ثم الأجهزة المرتبطة ثم ربط جهاز، ووجّه الكاميرا لهذا الرمز:</p><div style="text-align:center"><img src="${E(w.qr||"")}" alt="QR" style="width:min(300px,100%);height:auto;background:#fff;border-radius:14px;padding:10px"></div><button class="btn" style="margin-top:10px" onclick="chConnect('disconnect')">إلغاء</button>`;
+else body=`<p style="color:var(--mu);margin:8px 0">${E(w.detail||"")}. الإرسال يلتزم بالحد اليومي والفاصل بين الرسائل وأرقام الموبايل فقط.</p><button class="btn" onclick="if(confirm('فصل واتساب؟'))chConnect('disconnect')">فصل الرقم</button>`;
+const nm=id=>(CACHE.find(l=>l.id===id)||{}).name||"";
+const st={queued:"في الانتظار",claimed:"قيد الإرسال",sent:"أُرسلت",failed:"فشلت",skipped:"تخطّاها",blocked:"محظورة",cancelled:"أُلغيت"};
+const other=[["Instagram","لا توجد واجهة رسمية للإرسال لحسابات غريبة. الرسائل المباشرة الباردة غير مسموحة عبر الـAPI الرسمي."],["TikTok","لا توجد واجهة رسمية للرسائل المباشرة لحسابات غريبة."],["البريد","يحتاج نطاقاً مملوكاً لك لإرسال موثوق (SPF وDKIM). غير متاح قبل شراء نطاق، والدفع مؤجل."]];
+setTimeout(()=>{if(view==="channels"&&["connecting","needs_qr"].includes(w.status))chPoll()},50);
+return`<h2>قنوات الإرسال</h2><div class="sub">اربط القنوات وتابع ما أُرسل. لا يُرسل شيء قبل أن تضغط "أضف للإرسال التلقائي" في الطابور.</div>
+<div class="card" style="margin-bottom:14px"><div class="row" style="justify-content:space-between"><h3>واتساب</h3><span class="tag ${B[1]}">${B[0]}</span></div>${stale?'<p class="err">وكيل الإرسال لا يستجيب منذ دقائق. إن استمر الأمر سيُعاد تشغيله تلقائياً.</p>':""}${body}</div>
+<div class="grid2" style="margin-bottom:14px">${other.map(o=>`<div class="card"><div class="row" style="justify-content:space-between"><h3>${o[0]}</h3><span class="tag t-new">غير متاح</span></div><p style="color:var(--mu);margin-top:8px">${o[1]}</p></div>`).join("")}</div>
+<div class="card" style="padding:6px 10px;overflow-x:auto"><table>${OB.map(o=>`<tr><td>${E(nm(o.lead_id))}</td><td dir="ltr">${E(o.handle)}</td><td><span class="tag t-${o.status==="sent"?"built":o.status==="failed"?"lost":"new"}">${st[o.status]||o.status}</span></td><td style="max-width:320px;white-space:pre-wrap">${E(o.sent_text||o.body||o.error||"")}</td><td>${o.status==="queued"?`<button class="btn" onclick="cancelOb('${o.id}')">إلغاء</button>`:""}</td></tr>`).join("")||'<tr><td style="color:var(--mu)">لا توجد رسائل في الإرسال التلقائي بعد</td></tr>'}</table></div>`}
+async function autoSend(id){const l=CACHE.find(x=>x.id===id),m=msgs(l)[0];const{error}=await SB.from("outbox").insert({lead_id:id,channel:"whatsapp",handle:l.phone,body:m});if(error)return alert(error.code==="23505"?"هذا العميل في الطابور بالفعل":"تعذر: "+error.message);SKIP.push(id);await loadCh();app()}
+function harvest(d){const by=k=>{const o={};d.leads.forEach(l=>o[l[k]||"غير محدد"]=(o[l[k]||"غير محدد"]||0)+1);return Object.entries(o).sort((a,b)=>b[1]-a[1])},CN={clinic:"عيادات",repair:"صيانة",showroom:"معارض",restaurant:"مطاعم",service:"خدمات"},mx=Math.max(1,...by("category").map(x=>x[1])),bar=(t,n,m)=>`<div class="row" style="margin:6px 0"><span style="width:110px">${E(t)}</span><div style="flex:1;height:10px;background:#ffffff14;border-radius:8px"><div style="height:10px;border-radius:8px;background:#4FB09B;width:${n/m*100}%"></div></div><b style="width:50px;text-align:left">${n}</b></div>`,ci=by("city").slice(0,8);
+return`<h2>حالة الجمع</h2><div class="sub">${d.leads.length} عميل في حسابك</div><div class="grid2"><div class="card"><h3 style="margin-bottom:8px">حسب النشاط</h3>${by("category").map(([k,n])=>bar(CN[k]||k,n,mx)).join("")}</div><div class="card"><h3 style="margin-bottom:8px">حسب المدينة</h3>${ci.map(([k,n])=>bar(k,n,ci[0][1])).join("")}</div></div>
+<div class="card" style="margin-top:14px"><h3 style="margin-bottom:8px">كيف يتجمّع العملاء</h3><p style="color:var(--mu);line-height:1.9">١. خرائط جوجل: يبحث وكيل الجمع بنشاط ومدينة، ويقرأ الاسم والهاتف والعنوان، ويرسلها لحسابك عبر مفتاح الاستيراد.<br>٢. الويب ومنصات التواصل: بيانات الأنشطة المعلنة أرقامها.<br>٣. يدوياً: ملف CSV أو إضافة عميل من صفحة العملاء.<br>الأرقام المكررة تُتجاهل تلقائياً.</p></div>`}
+function follow(d){const x=due(d);return`<h2>المتابعات</h2><div class="sub">العملاء الذين حان موعد متابعتهم (بعد ${FOLLOW.join(" ثم ")} أيام من التواصل)</div><div class="card" style="padding:6px 10px"><table>${x.map(o=>`<tr class="l" onclick="view='leads';sel='${o.l.id}';app()"><td>${E(o.l.name)}</td><td>المتابعة رقم ${o.n}</td><td>›</td></tr>`).join("")||'<tr><td style="color:var(--mu)">لا توجد متابعات مستحقة الآن</td></tr>'}</table></div>`}
+function settings(d){const u=USERS()[SESS()],k=PROFILE&&PROFILE.api_key,ep="https://pyzkyadxhutrodvotczz.supabase.co/rest/v1/rpc/ingest_leads";return`<h2>حسابي</h2><div class="sub">${E(SESS())} · باقة ${E(PROFILE&&PROFILE.plan||"free")}</div><div class="card" style="margin-bottom:14px"><h3 style="margin-bottom:8px">مفتاح الاستيراد (API)</h3><p style="color:var(--mu)">أي أداة أو سكربت يرسل العملاء إلى حسابك بهذا المفتاح. لا تشاركه مع أحد.</p><pre dir="ltr" style="text-align:left;margin-top:10px">${E(k||"")}</pre><pre dir="ltr" style="text-align:left;font-size:12px">curl -X POST ${ep} \\
+ -H "apikey: ${"sb_publishable_IQ1GPJQixAarCoDhjskVvw_bt3k_N0-"}" -H "Content-Type: application/json" \\
+ -d '{"k":"${E(k||"")}","rows":[{"name":"...","phone":"010...","category":"clinic","city":"طنطا","services":"أ|ب"}]}'</pre></div><div class="card"><p>الاسم: ${E(u.name)}</p><p style="color:var(--mu);margin-top:8px">بياناتك محفوظة في حسابك على السحابة ولا يراها أي مستخدم آخر.</p></div>`}
+function plans(d){const cur=PROFILE&&PROFILE.plan||"free",P=[["free","مجاني","مجاناً","حتى 25 عميلاً","موقع لكل عميل ومعاينة","رسائل ومتابعات جاهزة"],["pro","احترافي","قريباً","عملاء بلا حد","نشر مواقع بلا حد","استيراد عبر API"],["agency","وكالة","قريباً","كل ميزات الاحترافي","عدة أعضاء بفريقك","علامتك على المواقع"]];
+return`<h2>الباقات</h2><div class="sub">الدفع غير مفعّل بعد. الباقة المجانية متاحة الآن.</div><div class="kpis" style="grid-template-columns:repeat(3,1fr)">${P.map(p=>`<div class="card" style="${p[0]===cur?"border-color:#7c6cff":""}"><h3>${p[1]}</h3><b style="font-size:26px;font-family:Alexandria;display:block;margin:8px 0">${p[2]}</b>${p.slice(3).map(x=>`<p style="color:var(--mu)">✓ ${x}</p>`).join("")}<button class="btn ${p[0]===cur?"":"p"}" style="margin-top:14px" ${p[0]===cur?"disabled":"onclick=\"alert('الترقية ستتاح قريباً')\""}>${p[0]===cur?"باقتك الحالية":"قريباً"}</button></div>`).join("")}</div>`}
+route();
+/* ---------- sections ---------- */
+const SEC=[
+ {k:"web",t:"المواقع",c:"var(--iy)",d:"موقع جاهز لكل عميل، باسمه وبياناته، برابط عام يُرسل في رسالة.",i:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 2.6 4.5 5.6 4.5 9s-1.5 6.4-4.5 9c-3-2.6-4.5-5.6-4.5-9S9 5.6 12 3"/>'},
+ {k:"clip",t:"الكليبنج",c:"var(--md)",d:"اشتراكات كليبنج: اربط قنواتك، وزّع الكليبات، وتابع الأرباح.",i:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>'},
+ {k:"design",t:"التصميم",c:"var(--vg)",d:"جرافيك للعميل: شعار، هوية، منشورات جاهزة للنشر.",i:'<path d="M4 20l6-1.5L20 8.5 15.5 4 5.5 14z"/><path d="M13.5 6.5l4 4"/>'},
+ {k:"ads",t:"الإعلانات",c:"var(--bn)",d:"فيديو وكرييتيف إعلاني للعميل، من الفكرة إلى الملف الجاهز.",i:'<path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1"/><path d="M16 8a6 6 0 0 1 0 8"/>'},
+ {k:"content",t:"المحتوى",c:"#8fb7ff",d:"قنوات محتوى بلا وجه ومحتوى سوشيال يتجدد كل أسبوع.",i:'<path d="M5 4h9l5 5v11H5z"/><path d="M14 4v5h5M8 13h8M8 17h5"/>'}
+];
+const ICO=k=>{const s=SEC.find(x=>x.k===k);return s?`<span class="ic" style="--c:${s.c}"><svg viewBox="0 0 24 24">${s.i}</svg></span>`:""};
+function secCard(s,note){return `<div class="sc" style="--c:${s.c}" onclick="nav('${s.k}')">${ICO(s.k)}<h3>${s.t}</h3><p>${s.d}</p><div class="n">${note}</div><span class="go">افتح ›</span></div>`}
+function secNote(k,d){
+ if(k==="web")return `${d.leads.length} عميل · ${d.leads.filter(l=>l.published).length} موقع منشور`;
+ if(k==="clip")return `${OB.filter(o=>o.status==="queued").length} في طابور النشر`;
+ return "لم تبدأ بعد";
+}
+function home(d){const n=d.leads.length,pub=d.leads.filter(l=>l.published).length;
+ const rows=d.leads.slice(0,8).map(l=>`<div class="nrow" onclick="sel='${l.id}';nav('leads')"><b>${E(l.name)}</b><span>${l.published?"منشور":"مسودة"}</span></div>`).join("");
+ return `<section class="home">
+ <div class="eyebrow">لوحة التحكم</div>
+ <div class="stat"><b>${pub}</b><span>مواقع منشورة</span></div>
+ <p class="lead">${n===0?"لسه مفيش عملاء. أضف أول عميل وابدأ.":n===1?"عندك عميل واحد في الحساب.":n===2?"عندك عميلين في الحساب.":`عندك ${n} عملاء في الحساب.`}</p>
+ <div class="row"><button class="btn p" onclick="nav('leads')">إضافة عميل</button></div>
+ ${rows?`<div class="names">${rows}</div>`:""}
+ </section>`}
+function engine(d){const city=(d.leads[0]&&d.leads[0].city)||"طنطا";
+ return `<div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><h3 style="margin-bottom:4px">محرك العملاء</h3><p style="color:var(--mu);font-size:13px">نفس المحرك داخل كل قسم: ابحث عن نشاط، أضفه، راسله، تابعه.</p></div><span class="tag t-built">مشترك</span></div>
+ <div class="row" style="align-items:flex-end;margin-top:12px"><div style="flex:1;min-width:140px"><label>المدينة</label><input id="ec" value="${E(city)}" style="margin-bottom:0"></div><div style="flex:1;min-width:140px"><label>النشاط</label><select id="ek" style="margin-bottom:0">${FIND_KINDS.map(k=>`<option value="${k[0]}">${k[1]}</option>`).join("")}</select></div></div>
+ <div class="row" style="margin-top:12px"><button class="btn p" onclick="findFrom()">ابحث في OpenStreetMap</button><button class="btn" onclick="mapsGo()">خرائط جوجل</button><button class="btn" onclick="nav('leads')">أضف يدوياً</button></div>
+ <p style="color:var(--mu);font-size:12px;margin-top:10px">خرائط جوجل تُفتح ببحث جاهز، وتضيف النشاط بضغطة. البحث المباشر يستخدم OpenStreetMap المجاني.</p></div>`}
+function findFrom(){const c=$("#ec").value,k=$("#ek").value;view="find";sel=null;app();setTimeout(()=>{const a=$("#fc"),b=$("#fk");if(a)a.value=c;if(b)b.value=k;doFind()},80)}
+function mapsGo(){const c=$("#ec").value.trim(),k=$("#ek").value;if(!c)return alert("اكتب المدينة أولاً");window.open("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(kindOf(k)[1]+" في "+c),"_blank","noopener")}
+
+function secHead(k,sub){const s=SEC.find(x=>x.k===k);return `<div class="row" style="gap:12px;align-items:center;margin-bottom:2px">${ICO(k)}<div><h2 style="margin:0">${s.t}</h2><div class="sub" style="margin:2px 0 0">${sub||s.d}</div></div></div>`}
+function tile(t,d,btn,fn,primary){return `<div class="card"><h3 style="margin-bottom:6px;font-size:16px">${t}</h3><p style="color:var(--mu);font-size:13px;line-height:1.75;margin-bottom:12px">${d}</p><button class="btn ${primary?"p":""}" onclick="${fn}">${btn}</button></div>`}
+
+function web(d){const L=d.leads,pub=L.filter(l=>l.published).length;
+ const rows=L.map(l=>`<div class="nrow" onclick="sel='${l.id}';view='leads';app()"><b>${E(l.name)}</b><span>${l.published?"منشور":"مسودة"}</span></div>`).join("");
+ return `<section class="home">
+ <div class="eyebrow">المواقع</div>
+ <div class="stat"><b>${pub}</b><span>موقع منشور من ${L.length}</span></div>
+ <div class="row"><button class="btn p" onclick="nav('find')">اعثر على عميل جديد</button></div>
+ ${rows?`<div class="names">${rows}</div>`:`<div class="names"><div class="nrow"><b>لسه مفيش مواقع</b><span></span></div></div>`}
+ </section>`}
+function clip(d){const q=OB.filter(o=>o.status==="queued").length;
+ return `${secHead("clip","اشتراكات كليبنج: اربط القنوات، وزّع الكليبات، وتابع ما نُشر.")}
+ <div class="sect tiles" style="margin-top:14px">
+ ${tile("قنوات النشر","اربط واتساب لإرسال العروض والمتابعات. النشر على يوتيوب وتيك توك يجري في Clipdesk.","قنوات الإرسال","nav('channels')",1)}
+ ${tile("طابور النشر",`${q} رسالة في الطابور الآن. الحد اليومي والفواصل الزمنية مطبقة.`,"افتح الطابور","nav('queue')")}
+ ${tile("Clipdesk","لوحة الكليبنج الكاملة: الحملات، الكليبات، أرباح المشاهدات، وقنوات يوتيوب المتعددة.","افتح Clipdesk","window.open('https://clipdesk-ab.surge.sh/','_blank','noopener')")}
+ </div>
+ ${engine(d)}`}
+
+function shell(k,rows,note){
+ return `${secHead(k)}
+ <div class="sect tiles" style="margin-top:14px">${rows.map(r=>tile(r[0],r[1],r[2],r[3],r[4])).join("")}</div>
+ <div class="card" style="margin-top:14px"><h3 style="margin-bottom:6px">قيد البناء</h3><p style="color:var(--mu);font-size:13px;line-height:1.8">${note}</p></div>
+ ${engine(DB())}`}
+function more(){$("#msheet").hidden=false}
+function closeMore(){const m=$("#msheet");if(m)m.hidden=true}
+function bnav(){const B=[["home","الرئيسية",'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'],["web","المواقع",SEC[0].i],["leads","العملاء",'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/>'],["more","المزيد",'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>']];
+ return `<nav class="bnav">${B.map(([k,t,i])=>k==="more"?`<a onclick="more()"><svg viewBox="0 0 24 24">${i}</svg>${t}</a>`:`<a class="${view===k?"on":""}" onclick="nav('${k}')"><svg viewBox="0 0 24 24">${i}</svg>${t}</a>`).join("")}</nav>`}
+</script><script src="assistant.js" data-name="Leadwise" data-color="#E8A317" data-greet="أهلاً! أنا مساعد Leadwise. اسألني كيف نجد لك العملاء ونتابعهم وننشئ مواقعهم." data-info="Leadwise منصة عربية تجد لأصحاب الأنشطة عملاء من خرائط جوجل والويب، وتجهز رسالة واتساب جاهزة لكل عميل بعد مراجعتك، وتجدول المتابعات بعد 2 و5 و10 أيام، وتنشئ موقعاً باسم كل عميل بضغطة واحدة. الإرسال يتم بعد مراجعة المستخدم دائماً وليس تلقائياً. لا توجد أسعار معلنة حالياً، الفريق يؤكد الأسعار." defer></script><script src="maps.js"></script><script src="ads.js"></script></body></html>
