@@ -1,6 +1,18 @@
 /* Leadwise — خانات الإعلانات: جزء من التصميم، وبتتحول لإعلانات حقيقية بمجرد إضافة كود الشبكة في LW_ADS.units */
 (function(){
+  var ADSTERRA={key:'8402cca4b5db60bf8b3cdb33164d52b4',src:'https://bauval.org/22/8402cca4b5db60bf8b3cdb33164d52b4',w:300,h:250};
+  function adsterraFrame(){
+    var html='<!doctype html><meta charset="utf-8"><style>html,body{margin:0;padding:0;background:transparent;display:flex;align-items:center;justify-content:center;overflow:hidden}</style>'
+      +'<script>atOptions={key:"'+ADSTERRA.key+'",format:"iframe",height:'+ADSTERRA.h+',width:'+ADSTERRA.w+',params:{}};<\/script>'
+      +'<script data-cfasync="false" src="'+ADSTERRA.src+'"><\/script>';
+    return '<iframe title="إعلان" width="'+ADSTERRA.w+'" height="'+ADSTERRA.h+'" style="border:0;max-width:100%;display:block" scrolling="no" loading="lazy" srcdoc="'+html.replace(/"/g,'&quot;')+'"></iframe>';
+  }
   var LW0 = window.LW_ADS = window.LW_ADS || {network:'', units:{}};
+  if(!LW0.network && !Object.keys(LW0.units||{}).length){
+    var F=adsterraFrame();
+    LW0.network='adsterra';
+    ['landing_lead','landing_side','landing_end','app','article_lead','article_side','article_end'].forEach(function(k){LW0.units[k]=F});
+  }
   if(!document.getElementById('root')){
     var MAP={'ad-lead':'article_lead','ad-end':'article_end','ad-side':'article_side'};
     function fill(){
@@ -23,6 +35,7 @@
     '.lwad .in{display:flex;align-items:center;justify-content:center;padding:0;width:100%;height:100%}',
     '.lwad[data-sz="970x90"]{width:100%;max-width:970px;min-height:90px}',
     '.lwad[data-sz="300x600"]{width:300px;height:600px}',
+    '.lwad[data-sz="auto"]{width:100%;max-width:340px;min-height:250px}',
     '@media (max-width:760px){.lwad[data-sz="970x90"]{max-width:320px;min-height:100px}.lwad[data-sz="300x600"]{width:100%;max-width:320px;height:100px}}',
     '.lwad .house{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;padding:26px 20px;text-align:center}',
     '.lwad .house b{font-family:Alexandria,sans-serif;font-size:15px;color:#F1E8D6;font-weight:600}',
@@ -62,6 +75,7 @@
       var code=LW.units&&LW.units[key];
       if(!el||!code||el.getAttribute('data-filled')==='1') return;
       el.setAttribute('data-filled','1');
+      el.style.height='auto'; el.style.minHeight='0'; el.style.display='flex'; el.style.alignItems='center'; el.style.justifyContent='center'; el.style.padding='10px 0';
       el.innerHTML='<span class="lwad-lbl">إعلان</span>'+code;
     });
     if(document.querySelector('#root .land')) legal();
@@ -70,7 +84,7 @@
     style();
     fillSlots();
     var main=document.querySelector('#root .main');
-    if(main){ put('app','تظهر لكل مستخدم داخل لوحة Leadwise.',main,'beforeend','300x600'); }
+    if(main){ put('app','تظهر لكل مستخدم داخل لوحة Leadwise.',main,'beforeend','auto'); }
   }
   var queued=false;
   function kick(){ if(queued)return; queued=true; requestAnimationFrame(function(){ queued=false; try{scan()}catch(e){} }); }
