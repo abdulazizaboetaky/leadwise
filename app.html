@@ -346,7 +346,7 @@ const phone=p=>{p=String(p).replace(/\D/g,"");if(p.startsWith("00"))p=p.slice(2)
 const dn=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]).padStart(2,"٠");
 function hasTok(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^sb-.*-auth-token/.test(k))return true}}catch(e){}return false}
 /* ---------- التوكنز (client-reward.js) ---------- */
-const arN=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const arN=n=>String(n);
 const LW_AD_READY=typeof window.LW_AD_REWARDED==="function";
 async function lwTokClient(){
  if(!window.LWTokens)return null;
