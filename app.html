@@ -356,7 +356,8 @@ async function lwTokClient(){
 async function lwTokRefresh(){
  const el=document.getElementById("tokbal"),btn=document.getElementById("tokbtn"),nt=document.getElementById("toknote");
  if(!el)return;
- if(LW_AD_READY){if(btn){btn.disabled=false;btn.style.opacity="";btn.style.cursor=""}if(nt)nt.textContent="كل إعلان = ١ توكن، والحد ٢٠ توكن في اليوم"}
+ if(LW_AD_READY){if(btn){btn.disabled=false;btn.style.opacity="";btn.style.cursor="";btn.classList.add("p")}if(nt)nt.textContent="كل إعلان = ١ توكن، والحد ٢٠ توكن في اليوم"}
+ else if(btn){btn.classList.remove("p");btn.style.opacity=".55"}
  try{const c=await lwTokClient();if(!c){el.textContent="—";return}
   const r=await c.balance();el.textContent=(r&&r.ok)?arN(r.balance):"—";
  }catch(e){el.textContent="—"}
