@@ -1,6 +1,21 @@
 /* Leadwise — خانات الإعلانات: جزء من التصميم، وبتتحول لإعلانات حقيقية بمجرد إضافة كود الشبكة في LW_ADS.units */
 (function(){
-  if(!document.getElementById('root')) return;
+  var LW0 = window.LW_ADS = window.LW_ADS || {network:'', units:{}};
+  if(!document.getElementById('root')){
+    var MAP={'ad-lead':'article_lead','ad-end':'article_end','ad-side':'article_side'};
+    function fill(){
+      document.querySelectorAll('.adslot').forEach(function(el){
+        var k=null;
+        Object.keys(MAP).forEach(function(c){ if(el.classList.contains(c)) k=MAP[c]; });
+        var code=k&&LW0.units&&LW0.units[k];
+        if(!code||el.getAttribute('data-filled')==='1') return;
+        el.setAttribute('data-filled','1');
+        el.style.border='0'; el.style.background='transparent'; el.innerHTML=code;
+      });
+    }
+    if(document.readyState!=='loading') fill(); else document.addEventListener('DOMContentLoaded',fill);
+    return;
+  }
   var LW = window.LW_ADS = window.LW_ADS || {network:'', units:{}};
   var CSS = [
     '.lwad{position:relative;border:1px solid var(--line,#f1e8d61a);border-radius:16px;background:linear-gradient(180deg,#1c1612 0%,#181310 100%);overflow:hidden;margin:0 auto}',
