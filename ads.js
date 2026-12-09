@@ -39,6 +39,8 @@
     '.lwad .house span{color:#A39683;font-size:13px;max-width:34em;line-height:1.7}',
     '.lwad .house a{flex:none;border:1px solid #e8a31755;color:#E8A317;border-radius:99px;padding:7px 16px;font-size:13px;font-weight:600;text-decoration:none}',
     '.lwad .house a:hover{background:#e8a31718}',
+    '.adslot[data-filled="1"]{height:auto!important;min-height:250px;display:flex!important;align-items:center;justify-content:center;padding:10px 0;overflow:visible!important}',
+    '.adslot[data-filled="1"] iframe{max-width:100%}',
     '.lw-wrap{max-width:1180px;margin:0 auto;padding:0 6vw 40px}',
     '.lw-wrap.app{padding:26px 0 10px}',
     '.lwad-lbl{position:absolute;top:7px;inset-inline-start:12px;font:500 10px/1 "IBM Plex Sans Arabic",sans-serif;letter-spacing:.08em;color:#A39683;opacity:.7;text-transform:uppercase}',
