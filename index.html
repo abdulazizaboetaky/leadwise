@@ -240,6 +240,27 @@ h2 em{font-style:normal;color:var(--copper-soft)}
   .rv{opacity:1;transform:none;transition:none}
   .plate img{transition:none}
 }
+
+/* ===== موقعنا على الخريطة ===== */
+.where{padding:72px var(--gut) 44px;position:relative}
+.where-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:var(--gut);align-items:center;max-width:1180px;margin-inline:auto}
+.where-txt h2{font-family:'Alexandria',sans-serif;font-weight:600;font-size:clamp(26px,3vw,40px);line-height:1.25;letter-spacing:-.2px}
+.where-txt h2 em{font-style:normal;color:var(--copper-soft)}
+.where-txt > p{color:var(--muted);margin-top:12px;max-width:44ch}
+.where-list{list-style:none;margin:22px 0 0;display:grid;gap:10px}
+.where-list li{display:grid;grid-template-columns:74px minmax(0,1fr);gap:14px;align-items:baseline;
+  padding:13px 16px;border:1px solid var(--line);border-radius:var(--r-lg);background:rgba(255,255,255,.03)}
+.where-list b{font-weight:500;font-size:13px;color:var(--copper-soft)}
+.where-list span{font-size:14.5px;color:var(--white);overflow-wrap:anywhere}
+.where-map{border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;background:#0F1114;
+  box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.where-map iframe{display:block;width:100%;height:392px;border:0;filter:grayscale(.18) contrast(1.02)}
+@media (max-width:900px){
+  .where{padding:56px var(--gut) 36px}
+  .where-grid{grid-template-columns:1fr}
+  .where-map iframe{height:300px}
+  .where-list li{grid-template-columns:1fr;gap:2px}
+}
 </style>
 </head>
 <body>
@@ -251,6 +272,7 @@ h2 em{font-style:normal;color:var(--copper-soft)}
     <a href="#how">كيف يعمل</a>
     <a href="#parts">الأقسام</a>
     <a href="#work">أعمال</a>
+    <a href="#where">موقعنا</a>
     <a href="#start">ابدأ</a>
     <!-- مكان محجوز: لينك صفحة المساعد الذكي. سطر واحد هنا لما المسار يوصل:
          <a href="assistant.html">المساعد</a> -->
@@ -443,6 +465,28 @@ h2 em{font-style:normal;color:var(--copper-soft)}
           <circle class="st-cu draw2" pathLength="1" style="--i:6" cx="104" cy="211" r="15"/>
           <rect class="st-dash draw2" pathLength="1" style="--i:7" x="414" y="40" width="1" height="240"/>
         </svg>
+      </div>
+    </section>
+
+    <!-- موقع النشاط على خريطة جوجل -->
+    <section class="sec where" id="where">
+      <div class="where-grid">
+        <div class="where-txt">
+          <span class="kicker rv"><i></i> موقعنا</span>
+          <h2 class="reveal"><span class="ml" style="--d:0"><span>على <em>الخريطة</em>،</span></span><span class="ml" style="--d:1"><span>في طنطا.</span></span></h2>
+          <p class="rv">ليدوايز في طنطا — النحاس، حافظ وهبة. الخريطة تحت جاهزة، ودوس عليها تفتح المكان في خرائط جوجل.</p>
+          <ul class="where-list rv">
+            <li><b>النشاط</b><span>ليدوايز — Leadwise</span></li>
+            <li><b>العنوان</b><span>طنطا — النحاس، حافظ وهبة، الغربية، مصر</span></li>
+            <li><b>التواصل</b><span><a href="mailto:abdulazezmmm89@gmail.com">abdulazezmmm89@gmail.com</a></span></li>
+          </ul>
+          <div class="acts rv">
+            <a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=30.7925616,30.9945553" target="_blank" rel="noopener">افتح في خرائط جوجل</a>
+          </div>
+        </div>
+        <div class="where-map reveal">
+          <iframe src="https://maps.google.com/maps?q=30.7925616,30.9945553(%D9%84%D9%8A%D8%AF%D9%88%D8%A7%D9%8A%D8%B2)&amp;hl=ar&amp;z=15&amp;output=embed" title="خريطة موقع ليدوايز — طنطا، النحاس، حافظ وهبة" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
       </div>
     </section>
 
