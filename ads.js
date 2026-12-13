@@ -1,13 +1,37 @@
 /* Leadwise — خانات الإعلانات: جزء من التصميم، وبتتحول لإعلانات حقيقية بمجرد إضافة كود الشبكة في LW_ADS.units */
 (function(){
   function hideLbl(){ if(document.getElementById('lwadlbl'))return; var st=document.createElement('style'); st.id='lwadlbl'; st.textContent='.adslot[data-filled="1"]::before,.adslot[data-filled="1"]::after{content:none!important;display:none!important}'; document.head.appendChild(st); }
-  var ADSTERRA={page:'adframe.html',w:300,h:250};
+  var ADSTERRA={page:'/adframe.html',w:300,h:250};
   function adsterraFrame(){
     return '<iframe title="إعلان" width="'+ADSTERRA.w+'" height="'+ADSTERRA.h+'" style="border:0;max-width:100%;display:block" scrolling="no" loading="lazy" src="'+ADSTERRA.page+'"></iframe>';
   }
-  var ADCASH={page:'adframe-ac.html',w:300,h:250};
+  var ADCASH={page:'/adframe-ac.html',w:300,h:250};
   function adcashFrame(){
     return '<iframe title="إعلان" width="'+ADCASH.w+'" height="'+ADCASH.h+'" style="border:0;max-width:100%;display:block" scrolling="no" loading="lazy" src="'+ADCASH.page+'"></iframe>';
+  }
+  /* شبكات إضافية — الكود بيتحط هنا أول ما الشبكة تقبل الموقع.
+     mg = Monetag، ht = HilltopAds. طول ما code فاضي مفيش أي خانة بتظهر على الموقع. */
+  var NET={
+    mg:{page:'/adframe-mg.html',w:300,h:250,code:''},
+    ht:{page:'/adframe-ht.html',w:300,h:250,code:''}
+  };
+  function netFrame(k){
+    var n=NET[k]; if(!n||!n.code) return '';
+    return '<iframe title="إعلان" width="'+n.w+'" height="'+n.h+'" style="border:0;max-width:100%;display:block" scrolling="no" loading="lazy" src="'+n.page+'"></iframe>';
+  }
+  /* خانات الشبكات الجديدة: المقالات وأسفل الصفحات بس — مش الرئيسية ولا صفحة المساعد */
+  function netBottom(){
+    var keys=Object.keys(NET).filter(function(k){return NET[k].code});
+    if(!keys.length) return;
+    var host=document.querySelector('article .wrap')||document.querySelector('main.wrap')||document.querySelector('.wrap');
+    if(!host) return;
+    keys.forEach(function(k){
+      if(document.querySelector('[data-lwnet="'+k+'"]')) return;
+      var d=document.createElement('div');
+      d.className='adslot end'; d.setAttribute('data-lwnet',k); d.setAttribute('aria-label','مساحة إعلانية');
+      d.innerHTML='<span class="lbl">إعلان</span>'+netFrame(k);
+      host.appendChild(d);
+    });
   }
   var LW0 = window.LW_ADS = window.LW_ADS || {network:'', units:{}};
   if(!LW0.network && !Object.keys(LW0.units||{}).length){
@@ -61,7 +85,8 @@
         })(el);
       });
     }
-    if(document.readyState!=='loading') fill(); else document.addEventListener('DOMContentLoaded',fill);
+    function fillAll(){ fill(); netBottom(); }
+    if(document.readyState!=='loading') fillAll(); else document.addEventListener('DOMContentLoaded',fillAll);
     return;
   }
   var LW = window.LW_ADS = window.LW_ADS || {network:'', units:{}};
