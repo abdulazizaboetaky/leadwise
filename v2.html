@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ليدوايز — من الخريطة إلى موقع منشور</title>
+<meta name="description" content="ليدوايز: تختار النشاط والمدينة، تجيب لك الأداة الاسم والرقم، تجهّز رسالة واتساب، وتبني موقعه على رابط ثابت.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#0B0D0A">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ليدوايز">
+<meta property="og:title" content="ليدوايز — من الخريطة إلى موقع منشور">
+<meta property="og:description" content="أداة واحدة: بحث، رسالة، وموقع منشور.">
+<meta property="og:locale" content="ar_EG">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#0B0D0A;
+    --ink:#EEF1E7;
+    --dim:rgba(238,241,231,.58);
+    --dim-2:rgba(238,241,231,.38);
+    --line:rgba(238,241,231,.13);
+    --sage:#B7CDA0;
+    --pad:clamp(18px,4vw,58px);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--night);color:var(--ink);font-family:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .page{position:relative;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;overflow:hidden}
+  .glow{position:absolute;z-index:0;inset-inline-start:-10%;top:8%;width:78vw;height:78vw;max-width:1100px;max-height:1100px;background:radial-gradient(circle at 50% 50%, rgba(86,116,58,.22), rgba(86,116,58,0) 64%);filter:blur(10px);pointer-events:none;animation:drift 26s ease-in-out infinite alternate}
+  .vignette{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 90% at 70% 40%, rgba(0,0,0,0) 40%, rgba(0,0,0,.55) 100%)}
+  @keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(4%,-3%,0) scale(1.08)}}
+
+  .top{position:relative;z-index:3;display:flex;align-items:center;gap:clamp(16px,3vw,40px);padding:clamp(16px,2.4vh,26px) var(--pad);border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:baseline;gap:10px;flex-shrink:0}
+  .brand-ar{font-family:'Amiri',serif;font-weight:700;font-size:clamp(21px,1.7vw,26px);line-height:1}
+  .brand-lat{font-size:9px;letter-spacing:.34em;text-transform:uppercase;color:var(--dim-2);font-weight:500}
+  .nav{display:flex;align-items:center;gap:clamp(14px,2vw,28px);margin-inline-start:auto;font-size:13px;color:var(--dim)}
+  .nav a:hover{color:var(--ink)}
+  .pill{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:42px;padding:0 20px;border-radius:999px;font-size:13px;font-weight:500;transition:transform .25s ease,background .25s ease,color .25s ease,border-color .25s ease;white-space:nowrap}
+  .pill--light{background:var(--ink);color:#0B0D0A}
+  .pill--light:hover{transform:translateY(-1px);background:#fff}
+  .top .pill{margin-inline-start:clamp(8px,2vw,22px)}
+
+  .main{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(24px,4vw,74px);align-items:center;padding:clamp(22px,5vh,56px) var(--pad)}
+  .copy{max-width:560px}
+  .eyebrow{display:inline-flex;align-items:center;gap:9px;margin:0 0 clamp(14px,2.2vh,22px);font-size:11.5px;color:var(--dim);font-weight:400}
+  .eyebrow .dot{width:5px;height:5px;border-radius:50%;background:var(--sage);box-shadow:0 0 12px rgba(183,205,160,.8)}
+  .title{margin:0;font-weight:600;font-size:clamp(29px,4vw,60px);line-height:1.26;letter-spacing:0}
+  .title .line{display:block;overflow:hidden}
+  .title .line > span{display:block;transform:translateY(110%);transition:transform 1s cubic-bezier(.2,.85,.2,1)}
+  .title .line:nth-child(2) > span{transition-delay:.1s}
+  .title.in .line > span{transform:translateY(0)}
+  .title .soft{color:var(--sage)}
+  .lede{margin:clamp(14px,2.4vh,22px) 0 0;max-width:36ch;font-size:clamp(13.5px,1.08vw,16.5px);line-height:1.95;color:var(--dim);font-weight:300}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(18px,2.6vh,26px)}
+  .chip{height:40px;padding:0 17px;border-radius:999px;border:1px solid var(--line);display:inline-flex;align-items:center;font-size:12.5px;color:var(--dim);transition:border-color .25s,color .25s}
+  .chip.on{background:var(--ink);color:#0B0D0A;border-color:transparent;font-weight:600}
+  .cta{display:flex;align-items:center;gap:clamp(12px,1.6vw,20px);margin-top:clamp(20px,3vh,32px)}
+  .btn-lg{height:50px;padding:0 26px;font-size:14px}
+  .btn-lg svg{width:15px;height:15px;transition:transform .3s ease}
+  .btn-lg:hover svg{transform:translateX(-3px)}
+  .micro{font-size:11.5px;color:var(--dim-2)}
+
+  .object{position:relative;perspective:1500px;perspective-origin:60% 40%}
+  .frame{position:relative;border-radius:8px;overflow:hidden;border:1px solid rgba(238,241,231,.12);box-shadow:0 60px 90px -30px rgba(0,0,0,.95);transform-style:preserve-3d;will-change:transform;opacity:0;transition:opacity 1.2s ease .2s}
+  .frame.in{opacity:1}
+  .chrome{display:flex;align-items:center;gap:10px;height:34px;padding:0 12px;background:#171B14;border-bottom:1px solid rgba(238,241,231,.08);position:relative;z-index:2}
+  .dots{display:flex;gap:5px}
+  .dots i{width:6px;height:6px;border-radius:50%;background:rgba(238,241,231,.22);display:block}
+  .url{flex:1;text-align:center;font-size:10.5px;color:rgba(238,241,231,.42);direction:ltr;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.02em}
+  .frame .shot{position:relative;aspect-ratio:16/9;overflow:hidden}
+  .frame .shot img{display:block;width:100%;height:auto;transform:scale(1.42);transform-origin:50% 74%;filter:saturate(.97) contrast(1.03) brightness(.97)}
+  .frame .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(7,9,6,.86),rgba(7,9,6,.10) 58%,rgba(7,9,6,.45))}
+  .frame .meta{position:absolute;inset-inline:20px;bottom:18px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+  .frame .meta b{font-weight:600;font-size:15px}
+  .frame .meta small{display:block;margin-top:3px;font-size:10.5px;color:rgba(238,241,231,.55);font-weight:300}
+  .tag{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 11px;border-radius:999px;background:rgba(238,241,231,.10);border:1px solid rgba(238,241,231,.18);font-size:10.5px;color:var(--ink);backdrop-filter:blur(6px)}
+  .tag .d{width:5px;height:5px;border-radius:50%;background:var(--sage);box-shadow:0 0 8px rgba(183,205,160,.9)}
+
+  .float{position:absolute;z-index:4;background:rgba(248,249,244,.96);color:#12140F;border-radius:11px;padding:11px 13px;box-shadow:0 22px 44px -12px rgba(0,0,0,.75);opacity:0;transform:translateY(8px);transition:opacity .9s ease .7s,transform .9s ease .7s}
+  .float.in{opacity:1;transform:none}
+  .float--a{top:-20px;inset-inline-end:-16px;min-width:196px}
+  .float--b{bottom:-58px;inset-inline-start:34px}
+  .float .k{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600}
+  .float .k i{width:5px;height:5px;border-radius:50%;background:#3C7A46;display:inline-block}
+  .float .v{margin-top:4px;font-size:10.5px;color:rgba(18,20,15,.6);font-weight:400}
+  .float .v b{color:#12140F;font-weight:600}
+
+  .ticker{position:relative;z-index:3;border-top:1px solid var(--line);overflow:hidden;padding:13px 0;background:rgba(11,13,10,.6)}
+  .track{display:flex;gap:40px;width:max-content;animation:marq 52s linear infinite;font-size:11.5px;color:var(--dim-2);direction:ltr;white-space:nowrap}
+  .track span{display:inline-flex;align-items:center;gap:40px}
+  .track em{font-style:normal;color:rgba(238,241,231,.22)}
+  @keyframes marq{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+
+  @media (max-width:900px){
+    .main{grid-template-columns:1fr;gap:clamp(22px,4vh,34px);padding-bottom:26px}
+    .copy{max-width:none}
+    .nav{display:none}
+    .top .pill{margin-inline-start:auto}
+    .brand-lat{display:none}
+    .title{font-size:clamp(27px,7.8vw,40px);line-height:1.3}
+    .lede{max-width:34ch;font-size:14px;line-height:1.9}
+    .chips{gap:7px}
+    .chip{height:36px;padding:0 14px;font-size:11.5px}
+    .btn-lg{height:46px;padding:0 20px;font-size:13px}
+    .micro{display:none}
+    .float--a{top:auto;bottom:-16px;inset-inline-start:-8px;inset-inline-end:auto;min-width:0;padding:9px 11px}
+    .float--b{display:none}
+    .float--b{display:none}
+    .float .k{font-size:11px}
+    .float .v{font-size:9.5px}
+    .frame .meta{inset-inline:14px;bottom:12px}
+    .frame .meta b{font-size:13px}
+    .frame .meta small{font-size:9.5px}
+    .glow{width:130vw;height:130vw;top:-10%}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .title .line > span{transform:none}
+    .frame,.float{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="./" aria-label="ليدوايز">
+      <span class="brand-ar">ليدوايز</span>
+      <span class="brand-lat">Leadwise</span>
+    </a>
+    <nav class="nav">
+      <a href="https://leadwise-cj7.pages.dev/app.html">الأداة</a>
+      <a href="https://leadwise-cj7.pages.dev/app.html">دخول</a>
+    </nav>
+    <a class="pill pill--light" href="https://leadwise-cj7.pages.dev/app.html">ابدأ الآن</a>
+  </header>
+
+  <main class="main">
+    <div class="copy">
+      <p class="eyebrow"><span class="dot"></span>أداة واحدة — من البحث للنشر</p>
+      <h1 class="title" id="title">
+        <span class="line"><span>من الخريطة</span></span>
+        <span class="line"><span>إلى <span class="soft">موقع منشور</span>.</span></span>
+      </h1>
+      <p class="lede">تختار النشاط والمدينة، تجيب لك الأداة الاسم والرقم، تجهّز رسالة واتساب بلغة العميل، وتبني موقعه على رابط ثابت — قبل ما تقفل الشغل.</p>
+      <div class="chips" aria-label="خطوات الأداة">
+        <span class="chip on">خرائط</span>
+        <span class="chip">واتساب</span>
+        <span class="chip">موقع</span>
+        <span class="chip">متابعة</span>
+      </div>
+      <div class="cta">
+        <a class="pill pill--light btn-lg" href="https://leadwise-cj7.pages.dev/app.html">
+          ابدأ من الخريطة
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg>
+        </a>
+        <span class="micro">يفتح على الموبايل والكمبيوتر — من غير تحميل</span>
+      </div>
+    </div>
+
+    <div class="object" id="object">
+      <div class="frame" id="frame">
+        <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">almanarh.surge.sh</span></div>
+        <div class="shot"><img src="https://almanarh.surge.sh/img/h2-bld-1600.webp" alt="موقع منشور لعميل — فيلا في كمبوند"></div>
+        <div class="shade"></div>
+        <div class="meta">
+          <div>
+            <b>المنارة</b>
+            <small>موقع منشور على رابط ثابت</small>
+          </div>
+          <span class="tag"><span class="d"></span>منشور</span>
+        </div>
+      </div>
+      <div class="float float--a" id="floatA">
+        <div class="k"><i></i>نشاط على الخريطة</div>
+        <div class="v"><b>معرض أثاث</b> — طنطا · الاسم والرقم جاهزين</div>
+      </div>
+      <div class="float float--b" id="floatB">
+        <div class="k">رسالة واتساب</div>
+        <div class="v">جاهزة بلغة العميل، والمتابعة بعد يومين</div>
+      </div>
+    </div>
+  </main>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="track" id="track"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var frame = document.getElementById('frame');
+  var obj = document.getElementById('object');
+  var rx = 0, ry = 0, cx = 0, cy = 0;
+
+  if (!reduce){
+    window.addEventListener('pointermove', function(e){
+      var r = obj.getBoundingClientRect();
+      var nx = ((e.clientX - (r.left + r.width / 2)) / r.width) * 2;
+      var ny = ((e.clientY - (r.top + r.height / 2)) / r.height) * 2;
+      rx = Math.max(-1, Math.min(1, nx)) * 6;
+      ry = Math.max(-1, Math.min(1, ny)) * -4.5;
+    }, {passive:true});
+    (function loop(){
+      cx += (rx - cx) * 0.07;
+      cy += (ry - cy) * 0.07;
+      frame.style.transform = 'rotateY(' + cx.toFixed(2) + 'deg) rotateX(' + cy.toFixed(2) + 'deg)';
+      requestAnimationFrame(loop);
+    })();
+  }
+
+  var cities = ['طنطا','المحلة الكبرى','المنصورة','الجيزة','كفر الزيات','زفتى','سمنود','ميت غمر','بسيون','قلين'];
+  var fields = ['معارض أثاث','عيادات أسنان','مطاعم','صيانة أجهزة','شركات مقاولات','مراكز تجميل'];
+  var items = [];
+  for (var i = 0; i < cities.length; i++){ items.push(cities[i]); items.push(fields[i % fields.length]); }
+  var html = items.map(function(x){ return x + ' <em>/</em>'; }).join(' ');
+  var track = document.getElementById('track');
+  track.innerHTML = '<span>' + html + '</span><span>' + html + '</span>';
+
+  requestAnimationFrame(function(){
+    document.getElementById('title').classList.add('in');
+    frame.classList.add('in');
+    document.getElementById('floatA').classList.add('in');
+    setTimeout(function(){ document.getElementById('floatB').classList.add('in'); }, 180);
+  });
+})();
+</script>
+</body>
+</html>
